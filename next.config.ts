@@ -10,6 +10,11 @@ const wantsMarkdown = [{ type: "header" as const, key: "accept", value: "(.*)tex
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  experimental: {
+    // The host reports dozens of processors but won't let the build start that many workers,
+    // which crashed the build ("can't spawn worker thread"). Four is plenty for a site this size.
+    cpus: 4,
+  },
   // Security and caching headers live here so they apply on any host, not just one provider.
   async headers() {
     return [

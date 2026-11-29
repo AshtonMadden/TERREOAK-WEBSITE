@@ -142,6 +142,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="preconnect" href="https://clienthub.getjobber.com" />
       </head>
       <body>
+        {/* Google Tag Manager, for ad conversion tracking. Loads as soon as the page is interactive
+            so a conversion is never missed. */}
+        <Script id="gtm" strategy="afterInteractive">
+          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PXQFXVXL');`}
+        </Script>
+        <noscript>
+          <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PXQFXVXL" height="0" width="0" style={{ display: "none", visibility: "hidden" }} title="Google Tag Manager" />
+        </noscript>
         {/* Analytics loads once the page is idle so it never competes with the content. */}
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-9038MTNX12" strategy="lazyOnload" />
         <Script id="google-analytics" strategy="lazyOnload">

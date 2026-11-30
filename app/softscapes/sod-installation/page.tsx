@@ -132,7 +132,13 @@ export default function Page() {
           <h2 className="to-display to-h2">How we prepare and lay your lawn</h2>
           <p className="to-body">Soil prep is part of every install. We do not skip it, because skipping prep is how sod fails.</p>
         </div>
-        <ol className="mt-8 grid gap-3 sm:grid-cols-2 md:mt-12 md:gap-5 lg:grid-cols-4">
+        <figure className="mt-8 md:mt-12">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[36px] md:aspect-[16/8]">
+            <Image src="/photos/sod-yard-graded.jpg" alt="Backyard of a new Calgary home graded and prepared with fresh soil, ready for sod" fill sizes="(min-width: 1280px) 1180px, 100vw" className="object-cover" />
+          </div>
+          <figcaption className="mt-3 text-[1rem] text-muted">A new-build backyard graded and ready, before the sod goes down.</figcaption>
+        </figure>
+        <ol className="mt-5 grid gap-3 sm:grid-cols-2 md:mt-8 md:gap-5 lg:grid-cols-4">
           {prep.map((step, i) => (
             <li key={step.title} className="to-card p-5 md:p-7">
               <span className="to-icon to-display text-2xl">{i + 1}</span>

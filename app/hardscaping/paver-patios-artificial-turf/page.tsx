@@ -53,7 +53,7 @@ const faqs = [
   warranty.faq,
   {
     q: "How deep do you dig the base for a patio or walkway?",
-    a: "On a typical project we excavate 8 inches down, or until we hit clay. That depth is filled with a compacted base and graded so water drains away, which is what keeps the surface level through Calgary’s freeze-thaw cycles.",
+    a: "On a typical project we excavate 10 inches down, or until we hit clay. That depth is filled with a compacted base and graded so water drains away, which is what keeps the surface level through Calgary’s freeze-thaw cycles.",
   },
   {
     q: "How much does a paver patio cost in Calgary?",
@@ -164,7 +164,7 @@ export default function Page() {
           on patios that were built on a thin or poorly drained base.
         </p>
         <p className="to-body">
-          On a typical project we excavate 8 inches down, or until we hit clay, lay geotextile fabric, and build up a compacted base that lets water drain through instead of sitting under the stone. The surface is graded so runoff moves away from the house.
+          On a typical project we excavate 10 inches down, or until we hit clay, lay geotextile fabric, and build up a compacted base that lets water drain through instead of sitting under the stone. The surface is graded so runoff moves away from the house.
         </p>
         <p className="to-body">
           Want the detail? Read <Link href="/blog/why-open-grade-base-for-paver-patios" className="to-link">why open grade base is the gold standard for Calgary patios</Link>.

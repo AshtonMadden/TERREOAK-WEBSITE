@@ -69,7 +69,7 @@ const trustPoints = ["8 years of experience", "Licensed & insured", "Professiona
 
 const whyUs: { icon: IconName; title: string; desc: string }[] = [
   { icon: "medal", title: "5-year workmanship warranty", desc: "If something we built fails because of how we built it, we come back and make it right." },
-  { icon: "layers", title: "Built for freeze-thaw", desc: "We dig the base 8 inches deep on a typical project, or until we hit clay, then compact and grade it so the surface stays level." },
+  { icon: "layers", title: "Built for freeze-thaw", desc: "We dig the base 10 inches deep on a typical project, or until we hit clay, then compact and grade it so the surface stays level." },
   { icon: "quote", title: "Fixed-price written quote", desc: "A clear, itemized quote before any work starts. You know what you’re getting and what it costs." },
   { icon: "shield", title: "Fully insured, WCB covered", desc: "$5M liability coverage and WCB Alberta in good standing on every job." },
   { icon: "camera", title: "Every stage photographed", desc: "A full photo record of what was built and how, including the base you’ll never see again." },

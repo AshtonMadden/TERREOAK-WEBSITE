@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import WarrantyBand, { warranty } from "../../components/Warranty";
 import JsonLd from "../../components/JsonLd";
@@ -40,6 +41,12 @@ const warningSigns = [
   "Soil is washing out through or around the wall",
   "Water pools at the base or weeps through the face",
   "Timbers are soft, rotting or pulling apart",
+];
+
+const recentWall = [
+  { src: "/projects/retaining-wall/trench-excavated.jpg", alt: "Trench excavated and taped off along the line of a new retaining wall", title: "Excavate the trench", text: "The line of the wall is dug out and the site is taped off, so the first course can sit below grade on a proper footing." },
+  { src: "/projects/retaining-wall/block-delivered-cutting.jpg", alt: "Pallets of retaining wall block on site while a crew member cuts along the wall line", title: "Bring in the block", text: "Block is delivered to site and cut to fit as the courses go up." },
+  { src: "/projects/retaining-wall/wall-with-cap.jpg", alt: "Straight block retaining wall with filter fabric behind it and the cap being set", title: "Backfill and cap", text: "Fabric and drainage go in behind the wall, and the cap is set on top along a string line to keep it dead straight." },
 ];
 
 const faqs = [
@@ -107,8 +114,9 @@ export default function Page() {
 
       <SplitBand
         title="The difference between a usable yard and a steep one"
-        image="/hardscaping/calgary-retaining-wall.jpg"
-        imageAlt="Finished block retaining wall holding back a raised grade in a Calgary yard"
+        image="/projects/retaining-wall/wall-with-cap.jpg"
+        imageAlt="Long, straight block retaining wall with its cap being set, built by TERREOAK in Calgary"
+        aspect="aspect-[4/5]"
       >
         <p className="to-body">
           If your yard has a slope, a retaining wall is often the difference between a usable yard and a steep, unusable grade. We build retaining walls using interlocking concrete block, natural stone and other materials
@@ -149,6 +157,29 @@ export default function Page() {
               <span className="to-icon to-display text-2xl">{i + 1}</span>
               <h3 className="mt-5 text-[1.2rem] font-bold leading-tight text-fg">{step.title}</h3>
               <p className="mt-3 text-[1.02rem] leading-relaxed text-muted">{step.desc}</p>
+            </li>
+          ))}
+        </ol>
+      </Band>
+
+      {/* A RECENT BUILD */}
+      <Band id="recent-wall">
+        <h2 className="to-display to-h2">A recent wall, from trench to cap</h2>
+        <p className="to-body mt-5">Three stages of a retaining wall we built this fall, so you can see what goes on before the part you’ll look at every day.</p>
+        <ol className="mt-8 grid gap-3 md:mt-12 md:grid-cols-3 md:gap-5">
+          {recentWall.map((photo, i) => (
+            <li key={photo.src}>
+              <figure className="to-card h-full overflow-hidden">
+                <div className="relative aspect-[4/3]">
+                  <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 768px) 400px, 100vw" className="object-cover" />
+                </div>
+                <figcaption className="p-5 md:p-6">
+                  <span className="block text-[1.1rem] font-bold text-fg">
+                    {i + 1}. {photo.title}
+                  </span>
+                  <span className="mt-2 block text-[1.02rem] leading-relaxed text-muted">{photo.text}</span>
+                </figcaption>
+              </figure>
             </li>
           ))}
         </ol>

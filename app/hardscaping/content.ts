@@ -93,6 +93,10 @@ export const reviews = [
 export const faqs = [
   warranty.faq,
   {
+    q: "How deep do you dig the base for a patio or walkway?",
+    a: "On a typical project we excavate 8 inches down, or until we hit clay. That depth is filled with a compacted base and graded so water drains away, which is what keeps the surface level through Calgary’s freeze-thaw cycles.",
+  },
+  {
     q: "What materials work best for patios in Calgary?",
     a: "Interlocking concrete pavers and natural stone are the best options for Calgary. They handle freeze-thaw movement better than solid poured surfaces and can be releveled if needed. The key is always the base preparation underneath, not just the material on top.",
   },

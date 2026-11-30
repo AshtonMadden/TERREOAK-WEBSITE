@@ -69,7 +69,7 @@ const trustPoints = ["8 years of experience", "Licensed & insured", "Professiona
 
 const whyUs: { icon: IconName; title: string; desc: string }[] = [
   { icon: "medal", title: "5-year workmanship warranty", desc: "If something we built fails because of how we built it, we come back and make it right." },
-  { icon: "layers", title: "Built for freeze-thaw", desc: "Proper excavation, a compacted base and correct grading, so the surface stays level season after season." },
+  { icon: "layers", title: "Built for freeze-thaw", desc: "We dig the base 8 inches deep on a typical project, or until we hit clay, then compact and grade it so the surface stays level." },
   { icon: "quote", title: "Fixed-price written quote", desc: "A clear, itemized quote before any work starts. You know what you’re getting and what it costs." },
   { icon: "shield", title: "Fully insured, WCB covered", desc: "$5M liability coverage and WCB Alberta in good standing on every job." },
   { icon: "camera", title: "Every stage photographed", desc: "A full photo record of what was built and how, including the base you’ll never see again." },
@@ -138,7 +138,7 @@ export default function HardscapingPage() {
       <Band id="calculator">
         <div className="grid items-end gap-x-20 gap-y-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <h2 className="to-display to-h2">Hardscape price calculator</h2>
-          <p className="to-body">Get a ballpark for a patio, walkway or other paved area in a few seconds. Enter the size and we’ll estimate the investment.</p>
+          <p className="to-body">Get a ballpark for a patio, walkway or other paved area in a few seconds. Drag the slider to the size and we’ll estimate the investment.</p>
         </div>
         <div className="mt-8 md:mt-12">
           <HardscapeCalculator />

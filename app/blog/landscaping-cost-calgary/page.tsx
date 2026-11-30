@@ -119,7 +119,7 @@ const sections: ArticleSection[] = [
         </p>
         <p>To compare quotes fairly, ask each contractor:</p>
         <ul>
-          <li>How deep are you excavating, and what goes back in as base?</li>
+          <li>How deep are you excavating, and what goes back in as base? (We dig 8 inches on a typical project, or until we hit clay.)</li>
           <li>How is drainage being handled?</li>
           <li>Is removal and disposal of the old materials included?</li>
           <li>Is the price fixed, or an estimate that can change?</li>

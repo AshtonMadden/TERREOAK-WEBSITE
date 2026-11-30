@@ -12,7 +12,7 @@ const STEP = 25;
 const money = (value: number) => `$${value.toLocaleString("en-CA")}`;
 
 /** Ballpark calculator: drag the slider to a size, see a starting estimate. */
-export default function HardscapeCalculator() {
+export default function HardscapeCalculator({ formId }: { formId: string }) {
   const [size, setSize] = useState(300);
   const atMax = size >= MAX;
 
@@ -55,7 +55,7 @@ export default function HardscapeCalculator() {
             ? "Projects larger than 1,500 sq ft are priced individually, at a lower rate for the size. Request a quote and we’ll bid it properly."
             : "A starting point for a paved area of this size, installed. The final price depends on the product you choose."}
         </p>
-        <a href="#hardscape-form" className="to-btn to-btn-primary mt-7 w-full sm:w-fit">
+        <a href={`#${formId}`} className="to-btn to-btn-primary mt-7 w-full sm:w-fit">
           Get an exact quote
         </a>
         <p className="mt-5 text-[0.95rem] leading-relaxed text-muted">

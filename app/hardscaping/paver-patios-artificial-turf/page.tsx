@@ -1,4 +1,5 @@
 import Image from "next/image";
+import HardscapeExtras from "../HardscapeExtras";
 import WarrantyBand, { warranty } from "../../components/Warranty";
 import Link from "next/link";
 import JsonLd from "../../components/JsonLd";
@@ -147,6 +148,8 @@ export default function Page() {
           .
         </p>
       </FormBand>
+
+      <HardscapeExtras formId="patio-form" />
 
       <CardsBand id="patio-options" title="Paver patio options" lead="Materials and layouts we install most often. We’ll bring samples to the site visit so you can see them against your house." cards={patioOptions} />
 

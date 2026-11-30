@@ -166,7 +166,7 @@ const icons = {
       <circle cx="24" cy="5.5" r="3" fill={T} />
       <path d="M24 7a12.5 12.5 0 0 0-12.5 12.5v8L6 35.5h36l-5.5-8v-8A12.5 12.5 0 0 0 24 7Z" fill={L} />
       <path d="M18.5 38.5a5.5 5.5 0 0 0 11 0h-11Z" fill={T} />
-      <path d="M41 9c2.5 3 3.800 6.5 3.800 10M7 9c-2.5 3-3.800 6.5-3.800 10" stroke={T} strokeWidth="3.2" strokeLinecap="round" fill="none" />
+      <path d="M41 9c2.5 3 3.8 6.5 3.8 10M7 9c-2.5 3-3.8 6.5-3.8 10" stroke={T} strokeWidth="3.2" strokeLinecap="round" fill="none" />
     </>
   ),
   picket: (
@@ -220,6 +220,57 @@ const icons = {
       <path d="M8 23 24 9.5 40 23v20a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V23Z" fill={L} />
       <path d="M4 24.5 24 7l20 17.5" stroke={T} strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
       <rect x="20" y="31" width="8" height="14" rx="1" fill={D} />
+    </>
+  ),
+
+  // ---- Why choose us ----
+  // Pavers on a bedding layer on a compacted base
+  layers: (
+    <>
+      <rect x="4" y="6" width="12" height="9" rx="2" fill={L} />
+      <rect x="18" y="6" width="12" height="9" rx="2" fill={L} />
+      <rect x="32" y="6" width="12" height="9" rx="2" fill={L} />
+      <rect x="4" y="18" width="40" height="7" rx="2" fill={T} />
+      <rect x="4" y="28" width="40" height="15" rx="3" fill={D} />
+      <g fill={L}>
+        <circle cx="11" cy="33" r="1.8" />
+        <circle cx="20" cy="38" r="1.8" />
+        <circle cx="28" cy="32.5" r="1.8" />
+        <circle cx="37" cy="37.5" r="1.8" />
+        <circle cx="13.5" cy="39" r="1.3" />
+        <circle cx="33" cy="33" r="1.3" />
+      </g>
+    </>
+  ),
+  // A written quote with the price confirmed
+  quote: (
+    <>
+      <path d="M9 7a4 4 0 0 1 4-4h15l11 11v27a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4V7Z" fill={L} />
+      <path d="M28 3v8a3 3 0 0 0 3 3h8L28 3Z" fill={T} />
+      <path d="M15 19h10M15 26h18M15 33h8" stroke={D} strokeWidth="3" strokeLinecap="round" />
+      <circle cx="33.5" cy="36.5" r="8.5" fill={T} />
+      <path d="m29.5 36.5 3 3 5.2-6" stroke={L} strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    </>
+  ),
+  // A tape measure with the tape pulled out
+  tape: (
+    <>
+      <rect x="3" y="27" width="42" height="10" rx="2" fill={T} />
+      <path d="M32 27v5M37 27v3.5M42 27v5" stroke={L} strokeWidth="2.2" strokeLinecap="round" />
+      <rect x="3" y="6" width="26" height="31" rx="7" fill={L} />
+      <circle cx="16" cy="20" r="8" fill={T} />
+      <circle cx="16" cy="20" r="3" fill={D} />
+      <rect x="42" y="24" width="4" height="17" rx="2" fill={L} />
+    </>
+  ),
+  // A crew member in a hard hat
+  crew: (
+    <>
+      <path d="M8 46c0-9 7-15 16-15s16 6 16 15H8Z" fill={T} />
+      <circle cx="24" cy="21" r="9" fill={L} />
+      <path d="M13 17a11 11 0 0 1 22 0H13Z" fill={T} />
+      <rect x="10" y="16" width="28" height="4" rx="2" fill={T} />
+      <rect x="22" y="5" width="4" height="9" rx="2" fill={L} />
     </>
   ),
 } satisfies Record<string, ReactNode>;

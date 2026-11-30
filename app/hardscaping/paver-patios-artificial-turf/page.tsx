@@ -41,7 +41,9 @@ const turfUses = [
 const gallery = [
   { src: "/hardscaping/calgary-fire-pit-patio.jpg", alt: "Aerial view of a curved paver patio with a round fire pit and boulder border in Calgary", label: "Fire pit patio" },
   { src: "/hardscaping/calgary-paver-patio.jpg", alt: "Two paver patios joined by a paver walkway and stepping stones in a Calgary backyard", label: "Paver patio and walkway" },
-  { src: "/photos/fire-pit-patio-ground.jpg", alt: "Curved paver patio with a soldier-course border, a stone fire pit and a boulder seat wall", label: "Fire pit patio with boulder seating" },
+  { src: "/photos/fire-pit-patio-ground.jpg", alt: "Curved paver patio with a contrasting border sweeping out to a fire pit and boulder seat wall", label: "Curved patio out to the fire pit" },
+  { src: "/photos/fire-pit-patio-wide.jpg", alt: "Round paver patio with a stone fire pit at its centre and a boulder seat wall behind", label: "Fire pit with boulder seating" },
+  { src: "/photos/shed-pad-slabs.jpg", alt: "Large-format slab pad for a shed, set in crushed rock beside new sod", label: "Slab pad for a shed" },
   { src: "/photos/paver-patio-border.jpg", alt: "Grey slab patio with a charcoal border and a second pad joined by stepping stones", label: "Slab patio with charcoal border" },
   { src: "/photos/paver-patio-sod-aerial.jpg", alt: "Aerial view of a finished backyard with paver patios and new sod", label: "Patios and new sod, from above" },
   { src: "/Landscape web page pics/Techo-Bloc-pavers-river-rock.JPG", alt: "Close-up of Techo-Bloc slabs set with a washed river rock border", label: "Slabs with river rock" },

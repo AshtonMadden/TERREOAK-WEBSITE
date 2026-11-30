@@ -36,6 +36,14 @@ export const steps = [
 
 export const gallery = [
   {
+    src: "/photos/fire-pit-patio-wide.jpg",
+    alt: "Round paver patio with a stone fire pit and boulder seat wall in Calgary",
+  },
+  {
+    src: "/photos/new-sod-backyard-paver-walk.jpg",
+    alt: "New sod and a paver walkway in a fenced Calgary backyard",
+  },
+  {
     src: "/photos/backyard-trees-mulch-bed.jpg",
     alt: "New trees, a mulch bed, sod and a slab patio in a Calgary backyard",
   },

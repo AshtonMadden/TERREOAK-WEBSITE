@@ -169,8 +169,8 @@ export default function Page() {
         id="aftercare"
         title="Looking after new sod"
         sub="The first month matters most"
-        image="/photos/paver-patio-sod-aerial.jpg"
-        imageAlt="Aerial view of a Calgary backyard with freshly laid sod being watered by a sprinkler"
+        image="/photos/new-sod-backyard-paver-walk.jpg"
+        imageAlt="Freshly laid sod filling a fenced Calgary backyard, with a sprinkler running and a paver walkway along the house"
         imageSide="left"
       >
         <p className="to-body">We walk you through watering before we leave. As a general guide:</p>

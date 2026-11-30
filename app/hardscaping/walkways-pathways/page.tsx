@@ -25,10 +25,12 @@ const options = [
   { title: "Flagstone and natural stone", desc: "Irregular stone for a softer, garden-path feel that suits planted areas." },
   { title: "Side-yard paths", desc: "The narrow strip beside the house is usually mud, weeds or failing steppers. A proper path makes it usable and keeps water away from the foundation." },
   { title: "Front entry walks", desc: "The path from the driveway or sidewalk to your front door, where curb appeal and safe footing both matter." },
-  { title: "Bin pads and utility pads", desc: "A level paver pad for garbage and recycling carts, or beside a gate or shed, so they aren’t sitting on dirt." },
+  { title: "Shed, bin and utility pads", desc: "A level slab or paver pad for a shed, for garbage and recycling carts, or beside a gate or shed, so they aren’t sitting on dirt." },
 ];
 
 const gallery = [
+  { src: "/photos/new-sod-backyard-paver-walk.jpg", alt: "Paver walkway with a dark border running along a house beside a newly sodded backyard", label: "Paver walk beside a new lawn" },
+  { src: "/photos/shed-pad-slabs.jpg", alt: "Large-format slab pad for a shed, set in crushed rock beside new sod", label: "Slab pad for a shed" },
   { src: "/Landscape web page pics/Techo-Bloc-paver-pathway.JPG", alt: "Large-format Techo-Bloc paver pathway along the side of a Calgary home", label: "Side-yard slab path" },
   { src: "/Landscape web page pics/Finished-hardscape-project.JPG", alt: "Finished stone stepper pathway with decorative rock in McKenzie Lake", label: "Stepper path in rock" },
   { src: "/Landscape web page pics/Techo-Bloc-pavers-river-rock.JPG", alt: "Close-up of Techo-Bloc slabs set with a washed river rock border", label: "Slabs with river rock" },

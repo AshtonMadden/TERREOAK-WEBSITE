@@ -24,7 +24,7 @@ export default function HomePage() {
       {/* HERO */}
       <section className="relative isolate flex min-h-[100svh] flex-col justify-end">
         <div className="absolute inset-0 -z-10">
-          <HeroVideo src="/videos/calgary-landscaping-hero.mp4" poster="/images/home-hero-poster.jpg" />
+          <HeroVideo src="/videos/terreoak-projects-2026.mp4" poster="/images/home-hero-poster-2026.jpg" />
           <div className="absolute inset-0 bg-[#1d1f21]/65" />
         </div>
 

@@ -6,7 +6,7 @@ import { mkdir } from "node:fs/promises";
 import path from "node:path";
 
 const sources = {
-  "/": "images/home-hero-poster.jpg",
+  "/": "hardscaping/calgary-fire-pit-patio.jpg",
   "/residential-snow-removal": "images/snow-removal/hero-poster.jpg",
   "/landscape-installs": "Calgary-landscape-design-build-patio.JPG",
   "/hardscaping": "hardscaping/calgary-fire-pit-patio.jpg",
@@ -46,9 +46,9 @@ const sources = {
   "/blog/why-calgary-spring-cleanup-matters": "spring-cleanup-pics/Leaf-Cleanup-near-me.jpg",
   "/blog/why-open-grade-base-for-paver-patios": "Landscape web page pics/Techo-Bloc-pavers-river-rock.JPG",
   "/careers": "photos/crew-mini-excavator.jpg",
-  "/privacy": "images/home-hero-poster.jpg",
-  "/terms": "images/home-hero-poster.jpg",
-  "/thanks": "images/home-hero-poster.jpg",
+  "/privacy": "images/home-hero-poster-2026.jpg",
+  "/terms": "images/home-hero-poster-2026.jpg",
+  "/thanks": "images/home-hero-poster-2026.jpg",
 };
 
 for (const [route, source] of Object.entries(sources)) {

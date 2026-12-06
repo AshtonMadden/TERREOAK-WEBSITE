@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { HolidayLights } from "./Holiday";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -189,6 +190,9 @@ export default function Header() {
           </div>
         </div>
       </div>
+
+      {/* Christmas lights along the bottom of the header, in season only. */}
+      {!open && <HolidayLights />}
 
       {/* Snow falling from under the header, on the two snow removal pages only. Decorative. */}
       {!open && (pathname === "/residential-snow-removal" || pathname === "/commercial-snow-removal") && (

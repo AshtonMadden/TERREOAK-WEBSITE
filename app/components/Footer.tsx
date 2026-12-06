@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { HolidayScene } from "./Holiday";
 import Link from "next/link";
 import { site } from "../lib/site";
 import { GoogleMark } from "./ds";
@@ -40,7 +41,9 @@ const columns = [
 
 export default function Footer() {
   return (
-    <footer className="to-pavement border-t border-rule !bg-[#1d1f21]">
+    <>
+      <HolidayScene />
+      <footer className="to-pavement border-t border-rule !bg-[#1d1f21]">
       <div className="mx-auto w-full max-w-[1280px] px-5 py-10 sm:px-8 md:py-20 lg:px-12">
         <div className="grid gap-9 md:gap-12 lg:grid-cols-[1.3fr_2fr]">
           <div>
@@ -107,5 +110,6 @@ export default function Footer() {
         </div>
       </div>
     </footer>
+    </>
   );
 }

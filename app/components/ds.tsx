@@ -120,7 +120,6 @@ export const Stars = () => (
 /** Full-height page hero: photo or video behind a flat dark overlay, headline and actions on top. */
 export function PageHero({
   title,
-  lead,
   image,
   imageAlt = "",
   video,
@@ -129,6 +128,7 @@ export function PageHero({
   footer,
 }: {
   title: ReactNode;
+  /** Kept so pages still carry their intro line, but no longer shown: heroes are headline-only. */
   lead?: ReactNode;
   image?: string;
   imageAlt?: string;
@@ -151,7 +151,6 @@ export function PageHero({
       </div>
       <Container className="pb-10 pt-28 md:pb-20 md:pt-36">
         <h1 className="to-display to-h1 max-w-[20ch]">{title}</h1>
-        {lead && <p className="to-body mt-6 !text-fg md:mt-8">{lead}</p>}
         {children && <div className="mt-8 flex flex-col gap-3 sm:flex-row">{children}</div>}
         <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-[1.05rem] text-white/80">
           <GoogleMark />

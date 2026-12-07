@@ -30,9 +30,6 @@ export default function HomePage() {
 
         <Container className="pb-10 pt-28 md:pb-20 md:pt-36">
           <h1 className="to-display to-h1 max-w-[20ch]">Calgary landscape construction, where the sun meets soil.</h1>
-          <p className="to-body mt-8 !text-fg">
-            Premium landscape construction and year-round property maintenance for Calgary’s residential and commercial properties.
-          </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button href="#home-form">Request an estimate</Button>
             <Button href="/projects" variant="quiet" className="bg-white/5 backdrop-blur-sm">

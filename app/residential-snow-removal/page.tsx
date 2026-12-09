@@ -8,6 +8,7 @@ import { Band, BlogCta, Button, Container, FaqList, GoogleMark, Stars, Tick } fr
 import { CountUp, HeroVideo } from "../components/HeroMedia";
 import { SnowBank, Snowman } from "../components/SnowDecor";
 import HolidayGameSlot from "./HolidayGameSlot";
+import SnowCalculator from "./SnowCalculator";
 import StormBanner from "./StormBanner";
 import { communityPath } from "../snow-removal/communities";
 import { breadcrumbLd, faqLd, pageMeta } from "../lib/seo";
@@ -195,6 +196,15 @@ export default function ResidentialSnowRemovalPage() {
           <div className="rounded-[28px] bg-white p-4 shadow-[0_30px_60px_-40px_rgba(0,0,0,0.35)] md:p-7">
             <JobberLeadForm clienthubId={jobberForm.clienthubId} formUrl={jobberForm.formUrl} />
           </div>
+        </div>
+      </Band>
+
+      {/* PRICE CALCULATOR */}
+      <Band id="price-calculator" className="![content-visibility:visible]">
+        <h2 className="to-display to-h2">Build your season pass price</h2>
+        <p className="to-body mt-5">Answer four quick questions about your property and see your starting rate before you sign up.</p>
+        <div className="mt-8 md:mt-12">
+          <SnowCalculator formId="seasonal-form" />
         </div>
       </Band>
 

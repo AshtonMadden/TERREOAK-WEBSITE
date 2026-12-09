@@ -201,8 +201,8 @@ export default function ResidentialSnowRemovalPage() {
 
       {/* PRICE CALCULATOR */}
       <Band id="price-calculator" className="![content-visibility:visible]">
-        <h2 className="to-display to-h2">Build your season pass price</h2>
-        <p className="to-body mt-5">Answer four quick questions about your property and see your starting rate before you sign up.</p>
+        <h2 className="to-display to-h2">Estimate your season pass</h2>
+        <p className="to-body mt-5">Answer a few quick questions about your property for a general idea of the monthly cost.</p>
         <div className="mt-8 md:mt-12">
           <SnowCalculator formId="seasonal-form" />
         </div>

@@ -33,7 +33,6 @@ const PRICES = {
 
 type Scope = "driveway" | "sidewalk";
 type Size = "single" | "double" | "triple";
-type Payment = "monthly" | "full";
 
 const sizes: { id: Size; label: string; hint: string }[] = [
   { id: "single", label: "Single", hint: "One car wide" },
@@ -73,7 +72,7 @@ function priceExtras(chosen: typeof extras, areas: Record<string, number>) {
 
 const money = (value: number) => `$${value.toLocaleString("en-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-const stepTitles = ["What do you need cleared?", "Tell us about your driveway", "Any other areas?", "Ice melt and payment"];
+const stepTitles = ["What do you need cleared?", "Tell us about your driveway", "Any other areas?", "Want ice melt as well?"];
 
 function Choice({ selected, onClick, label, hint, type = "radio" }: { selected: boolean; onClick: () => void; label: string; hint?: string; type?: "radio" | "checkbox" }) {
   return (
@@ -114,8 +113,6 @@ export default function SnowCalculator({ formId }: { formId: string }) {
   const [picked, setPicked] = useState<string[]>([]);
   const [areas, setAreas] = useState<Record<string, number>>({});
   const [iceMelt, setIceMelt] = useState(false);
-  const [payment, setPayment] = useState<Payment>("monthly");
-  const [copied, setCopied] = useState(false);
 
   // Sidewalk-only passes skip the driveway questions.
   const steps = scope === "driveway" ? [0, 1, 2, 3] : [0, 2, 3];
@@ -131,8 +128,8 @@ export default function SnowCalculator({ formId }: { formId: string }) {
   const custom = totalSqFt > PRICES.manualAt;
   const hasQuoted = extraLines.some((line) => line.cost === null);
   const base = tier.pass + extraLines.reduce((sum, line) => sum + (line.cost ?? 0), 0);
-  const season = base * PRICES.months;
-  const seasonInFull = season * (1 - PRICES.payInFullDiscount);
+  // Shown as a ballpark: rounded to the nearest five dollars.
+  const ballpark = Math.round(base / 5) * 5;
 
   const passLabel =
     scope === "sidewalk" ? "Sidewalks only" : `${sizes.find((s) => s.id === size)?.label} driveway and sidewalks`;
@@ -140,30 +137,9 @@ export default function SnowCalculator({ formId }: { formId: string }) {
   const go = (direction: 1 | -1) => {
     const next = steps[position + direction];
     setStep(next ?? (direction === 1 ? 4 : 0));
-    setCopied(false);
   };
 
   const toggleExtra = (id: string) => setPicked((list) => (list.includes(id) ? list.filter((item) => item !== id) : [...list, id]));
-
-  const summary = [
-    `Season pass: ${passLabel}`,
-    scope === "driveway" ? `Driveway surface: ${surface}` : null,
-    extraLines.length ? `Other areas: ${extraLines.map((line) => (line.sqft ? `${line.label} (about ${line.sqft} sq ft)` : line.label)).join(", ")}` : null,
-    `Ice melt subscription: ${iceMelt ? "Yes" : "No"}`,
-    `Payment: ${payment === "full" ? "Pay in full" : `${PRICES.months} monthly payments`}`,
-    custom ? "Estimate: custom quote needed" : `Estimate shown: from ${money(base)} a month`,
-  ]
-    .filter(Boolean)
-    .join("\n");
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(summary);
-      setCopied(true);
-    } catch {
-      setCopied(false);
-    }
-  };
 
   return (
     <div className="to-card grid gap-8 p-5 md:p-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
@@ -261,33 +237,24 @@ export default function SnowCalculator({ formId }: { formId: string }) {
 
         {step === 3 && (
           <>
-            <p className="mt-6 text-[1.05rem] font-semibold text-fg">Add the ice melt subscription?</p>
+            <p className="mt-3 text-[1.05rem] leading-relaxed text-muted">A monthly add-on that keeps your driveway and walks from icing over between snowfalls.</p>
             <div role="radiogroup" aria-label="Ice melt subscription" className="mt-3 grid gap-3 sm:grid-cols-2">
               <Choice selected={iceMelt} onClick={() => setIceMelt(true)} label={`Yes, add it for ${money(tier.iceMelt)} a month`} hint="Applied after each visit, up to 4 visits a month. Cancel anytime." />
               <Choice selected={!iceMelt} onClick={() => setIceMelt(false)} label="No thanks" hint="You can add it later in the season" />
-            </div>
-            <p className="mt-7 text-[1.05rem] font-semibold text-fg">How would you like to pay for the pass?</p>
-            <div role="radiogroup" aria-label="Payment" className="mt-3 grid gap-3 sm:grid-cols-2">
-              <Choice selected={payment === "monthly"} onClick={() => setPayment("monthly")} label={`${PRICES.months} monthly payments`} hint="Automatic payments through the season" />
-              <Choice selected={payment === "full"} onClick={() => setPayment("full")} label="Pay in full" hint={`Save ${PRICES.payInFullDiscount * 100}% on the season`} />
             </div>
           </>
         )}
 
         {done && (
           <>
-            <p className="to-sub">Your estimate is ready</p>
-            <h3 className="to-display to-h3 mt-2">Next, reserve your spot on the route</h3>
+            <p className="to-sub">That’s your ballpark</p>
+            <h3 className="to-display to-h3 mt-2">Next, get your exact rate</h3>
             <p className="mt-4 text-[1.05rem] leading-relaxed text-muted">
-              Copy your answers and paste them into the sign-up form. We’ll confirm your exact rate the same day{hasQuoted || custom ? ", including the areas that need a look first" : ""}.
+              This gives you a general idea of the cost. Fill in the sign-up form and we’ll measure your property from a satellite image and send your exact monthly rate the same day.
             </p>
-            <pre className="mt-5 whitespace-pre-wrap rounded-[18px] bg-[#1d1f21] p-5 font-sans text-[1rem] leading-relaxed text-fg">{summary}</pre>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <button type="button" onClick={copy} className="to-btn to-btn-quiet">
-                {copied ? "Copied" : "Copy my answers"}
-              </button>
+            <div className="mt-6">
               <a href={`#${formId}`} className="to-btn to-btn-primary">
-                Reserve my pass
+                Get my exact rate
               </a>
             </div>
           </>
@@ -314,28 +281,26 @@ export default function SnowCalculator({ formId }: { formId: string }) {
 
       {/* RUNNING ESTIMATE */}
       <div className="flex flex-col rounded-[24px] bg-[#1d1f21] p-6 md:p-9" aria-live="polite">
-        <p className="to-sub">Your season pass</p>
+        <p className="to-sub">Your ballpark</p>
         {custom ? (
           <p className="to-display mt-3 text-[2rem] leading-tight text-accent md:text-[2.4rem]">Custom quote</p>
         ) : (
           <p className="to-display mt-3 text-[2.6rem] leading-none text-accent tabular-nums md:text-[3.2rem]">
-            <span className="mr-2 text-[1.15rem] font-medium text-muted">from</span>
-            {money(base)}
+            <span className="mr-2 text-[1.15rem] font-medium text-muted">around</span>
+            {`$${ballpark.toLocaleString("en-CA")}`}
             <span className="ml-2 text-[1.15rem] font-medium text-muted">/ month</span>
           </p>
         )}
         <p className="mt-3 text-[1.02rem] leading-relaxed text-muted">
           {custom
             ? "A property this size is priced individually. Send us the details and we’ll have a rate for you the same day."
-            : payment === "full"
-              ? `${money(seasonInFull)} for the season when you pay in full, a saving of ${money(season - seasonInFull)}.`
-              : `${PRICES.months} monthly payments, ${money(season)} for the season.`}
+            : `Billed as ${PRICES.months} monthly payments, or pay for the season upfront and save ${PRICES.payInFullDiscount * 100}%.`}
         </p>
 
         <dl className="mt-6 grid gap-3 border-t border-white/10 pt-6 text-[1.02rem]">
           <div className="flex justify-between gap-4">
             <dt className="text-fg">{passLabel}</dt>
-            <dd className="shrink-0 tabular-nums text-muted">{custom ? "Quoted" : money(tier.pass)}</dd>
+            <dd className="shrink-0 text-muted">{custom ? "Quoted" : "Included"}</dd>
           </div>
           {extraLines.map((line) => (
             <div key={line.id} className="flex justify-between gap-4">
@@ -343,13 +308,13 @@ export default function SnowCalculator({ formId }: { formId: string }) {
                 {line.label}
                 {line.sqft > 0 && <span className="block text-[0.92rem] text-muted">about {line.sqft} sq ft</span>}
               </dt>
-              <dd className="shrink-0 tabular-nums text-muted">{custom || line.cost === null ? "Quoted" : money(line.cost)}</dd>
+              <dd className="shrink-0 text-muted">{custom || line.cost === null ? "Quoted" : "Included"}</dd>
             </div>
           ))}
           {iceMelt && (
             <div className="flex justify-between gap-4">
               <dt className="text-fg">Ice melt subscription</dt>
-              <dd className="shrink-0 tabular-nums text-muted">{money(tier.iceMelt)}</dd>
+              <dd className="shrink-0 tabular-nums text-muted">+ {money(tier.iceMelt)}</dd>
             </div>
           )}
         </dl>
@@ -357,7 +322,7 @@ export default function SnowCalculator({ formId }: { formId: string }) {
         {(hasQuoted || custom) && <p className="mt-4 text-[0.98rem] leading-relaxed text-muted">Anything marked “Quoted” needs a look first, so we price it with your pass after you sign up.</p>}
         {iceMelt && <p className="mt-4 text-[0.98rem] leading-relaxed text-muted">Ice melt is billed monthly on its own and can be cancelled anytime.</p>}
 
-        <p className="mt-auto pt-6 text-[0.92rem] leading-relaxed text-muted">All pricing is a starting point and subject to change. Hard-to-reach areas can cost a little more. Your rate is confirmed in writing before the season starts.</p>
+        <p className="mt-auto pt-6 text-[0.92rem] leading-relaxed text-muted">This is an estimate, not a quote. Your exact rate depends on the measured size of your property and how easy it is to reach, and is confirmed in writing before the season starts.</p>
       </div>
     </div>
   );

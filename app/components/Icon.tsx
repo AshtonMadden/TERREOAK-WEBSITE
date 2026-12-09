@@ -17,6 +17,21 @@ const arm = (
   </>
 );
 
+/** Front view of a garage with one, two or three doors, sitting on a strip of snow. */
+const garage = (x: number, width: number, doors: number[], doorWidth: number) => (
+  <>
+    <rect x={x} y="19" width={width} height="24" fill={L} />
+    <path d={`M${x - 2.5} 21 24 6l${24 - x + 2.5} 15Z`} fill={T} />
+    {doors.map((door) => (
+      <g key={door}>
+        <rect x={door} y="27" width={doorWidth} height="16" rx="1.5" fill={D} />
+        <path d={`M${door + 2} 32h${doorWidth - 4}M${door + 2} 37h${doorWidth - 4}`} stroke={L} strokeWidth="1.4" strokeLinecap="round" />
+      </g>
+    ))}
+    <rect x="1" y="42" width="46" height="4.5" rx="2.25" fill={W} />
+  </>
+);
+
 const icons = {
   // ---- Services ----
   spade: (
@@ -271,6 +286,92 @@ const icons = {
       <path d="M13 17a11 11 0 0 1 22 0H13Z" fill={T} />
       <rect x="10" y="16" width="28" height="4" rx="2" fill={T} />
       <rect x="22" y="5" width="4" height="9" rx="2" fill={L} />
+    </>
+  ),
+  // ---- Snow calculator ----
+  garage1: garage(13, 22, [17.5], 13),
+  garage2: garage(6, 36, [9.5, 25], 13.5),
+  garage3: garage(2.5, 43, [5.5, 18.75, 32], 10.5),
+  // Top view: house, driveway and front walk running down to the city sidewalk
+  drivewayWalk: (
+    <>
+      <rect x="5" y="3" width="38" height="15" rx="3" fill={T} />
+      <rect x="23" y="18" width="18" height="19" fill={L} />
+      <rect x="9" y="18" width="6" height="19" fill={L} />
+      <rect x="1" y="36" width="46" height="8" rx="2" fill={W} />
+      <path d="M12.5 36v8M24 36v8M35.5 36v8" stroke={D} strokeWidth="1.4" />
+    </>
+  ),
+  // Top view: house and front walk only, no driveway
+  walkOnly: (
+    <>
+      <rect x="5" y="3" width="38" height="15" rx="3" fill={T} />
+      <rect x="20.5" y="18" width="7" height="19" fill={L} />
+      <rect x="1" y="36" width="46" height="8" rx="2" fill={W} />
+      <path d="M12.5 36v8M24 36v8M35.5 36v8" stroke={D} strokeWidth="1.4" />
+    </>
+  ),
+  // A corner lot with sidewalk wrapping two sides
+  cornerWalk: (
+    <>
+      <rect x="3" y="3" width="29" height="29" rx="4" fill={T} />
+      <path d="M37 3h8v42H3v-8h34V3Z" fill={L} />
+      <path d="M37 14h8M37 25h8M14 37v8M25 37v8M37 37l8 8" stroke={D} strokeWidth="1.4" />
+    </>
+  ),
+  // Stepping stones leading to a back door
+  backPath: (
+    <>
+      <rect x="11" y="2" width="26" height="13" rx="3" fill={T} />
+      <circle cx="31" cy="8.5" r="1.8" fill={L} />
+      <rect x="13" y="19" width="18" height="8" rx="3" fill={L} />
+      <rect x="19" y="29.5" width="19" height="8" rx="3" fill={L} />
+      <rect x="10" y="40" width="19" height="7" rx="3" fill={L} />
+    </>
+  ),
+  stairs: (
+    <>
+      <path d="M3 45V34h13V23h13V12h16v33H3Z" fill={L} />
+      <rect x="2" y="31" width="15.5" height="4" rx="2" fill={T} />
+      <rect x="15" y="20" width="15.5" height="4" rx="2" fill={T} />
+      <rect x="28" y="9" width="18" height="4" rx="2" fill={T} />
+    </>
+  ),
+  deck: (
+    <>
+      <rect x="3" y="5" width="42" height="3.5" rx="1.75" fill={T} />
+      <path d="M7.5 8v12M15.75 8v12M24 8v12M32.25 8v12M40.5 8v12" stroke={T} strokeWidth="2.6" />
+      <rect x="2" y="20" width="44" height="10" rx="2" fill={L} />
+      <path d="M13 20v10M24 20v10M35 20v10" stroke={D} strokeWidth="1.4" />
+      <rect x="7" y="30" width="5" height="15" fill={T} />
+      <rect x="36" y="30" width="5" height="15" fill={T} />
+    </>
+  ),
+  // A car parked on a pad, seen from above
+  parkingPad: (
+    <>
+      <rect x="5" y="3" width="38" height="42" rx="4" fill={L} />
+      <rect x="14" y="9" width="20" height="30" rx="7" fill={T} />
+      <rect x="17" y="16" width="14" height="6" rx="2" fill={D} />
+      <rect x="17" y="30" width="14" height="4" rx="2" fill={D} />
+    </>
+  ),
+  // The ridge of snow a plow leaves across the end of a driveway
+  windrow: (
+    <>
+      <path d="M13 2h22l4 30H9l4-30Z" fill={L} />
+      <path d="M2 41c2-10 6-15 11-15 3 0 4 2 6 2s3-6 7-6 4 5 7 5 3-2 5-2c4 0 7 6 8 16H2Z" fill={W} />
+      <rect x="1" y="39.5" width="46" height="6" rx="3" fill={T} />
+    </>
+  ),
+  // A bag of ice melt
+  iceMelt: (
+    <>
+      <path d="M12 13h24l4 29a3 3 0 0 1-3 3.4H11A3 3 0 0 1 8 42l4-29Z" fill={L} />
+      <rect x="13" y="4" width="22" height="8" rx="3" fill={T} />
+      <g stroke={D} strokeWidth="2.4" strokeLinecap="round">
+        <path d="M24 21v16M17 25l14 8M31 25l-14 8" />
+      </g>
     </>
   ),
 } satisfies Record<string, ReactNode>;

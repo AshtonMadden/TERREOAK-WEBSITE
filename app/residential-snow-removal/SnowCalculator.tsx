@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Icon, { type IconName } from "../components/Icon";
 
 /**
  * Season pass price calculator for the snow removal page: a few questions about the property,
@@ -34,22 +35,22 @@ const PRICES = {
 type Scope = "driveway" | "sidewalk";
 type Size = "single" | "double" | "triple";
 
-const sizes: { id: Size; label: string; hint: string }[] = [
-  { id: "single", label: "Single", hint: "One car wide" },
-  { id: "double", label: "Double", hint: "Two cars wide" },
-  { id: "triple", label: "Triple", hint: "Three cars wide" },
+const sizes: { id: Size; label: string; hint: string; icon: IconName }[] = [
+  { id: "single", label: "Single", hint: "One car wide", icon: "garage1" },
+  { id: "double", label: "Double", hint: "Two cars wide", icon: "garage2" },
+  { id: "triple", label: "Triple", hint: "Three cars wide", icon: "garage3" },
 ];
 
 const surfaces = ["Concrete", "Asphalt", "Paving stone", "Exposed aggregate", "Gravel"];
 
 // Extra areas. "raised" ones (decks, stairs) carry the multiplier; ones without a size are quoted by us.
-const extras: { id: string; label: string; hint: string; raised?: boolean; start?: number }[] = [
-  { id: "corner", label: "Corner lot sidewalk", hint: "The city sidewalk along the side of your lot", start: 200 },
-  { id: "back-path", label: "Backyard path or patio", hint: "A path to the back door, gate or garage", start: 100 },
-  { id: "steps", label: "Front steps and landing", hint: "Steps, porch or a raised entry", raised: true, start: 50 },
-  { id: "deck", label: "Deck", hint: "Cleared so the weight doesn’t build up", raised: true, start: 150 },
-  { id: "back-pad", label: "Back lane parking pad", hint: "A pad or garage apron off the alley", start: 300 },
-  { id: "windrow", label: "City plow windrows", hint: "The ridge the plow leaves across your driveway" },
+const extras: { id: string; label: string; hint: string; icon: IconName; raised?: boolean; start?: number }[] = [
+  { id: "corner", icon: "cornerWalk", label: "Corner lot sidewalk", hint: "The city sidewalk along the side of your lot", start: 200 },
+  { id: "back-path", icon: "backPath", label: "Backyard path or patio", hint: "A path to the back door, gate or garage", start: 100 },
+  { id: "steps", icon: "stairs", label: "Front steps and landing", hint: "Steps, porch or a raised entry", raised: true, start: 50 },
+  { id: "deck", icon: "deck", label: "Deck", hint: "Cleared so the weight doesn’t build up", raised: true, start: 150 },
+  { id: "back-pad", icon: "parkingPad", label: "Back lane parking pad", hint: "A pad or garage apron off the alley", start: 300 },
+  { id: "windrow", icon: "windrow", label: "City plow windrows", hint: "The ridge the plow leaves across your driveway" },
 ];
 
 const AREA_MIN = 25;
@@ -74,22 +75,39 @@ const money = (value: number) => `$${value.toLocaleString("en-CA", { minimumFrac
 
 const stepTitles = ["What do you need cleared?", "Tell us about your driveway", "Any other areas?", "Want ice melt as well?"];
 
-function Choice({ selected, onClick, label, hint, type = "radio" }: { selected: boolean; onClick: () => void; label: string; hint?: string; type?: "radio" | "checkbox" }) {
+type ChoiceProps = {
+  selected: boolean;
+  onClick: () => void;
+  label: string;
+  hint?: string;
+  icon?: IconName;
+  type?: "radio" | "checkbox";
+  /** "stack" puts a large icon above the label, for the short side-by-side options. */
+  layout?: "row" | "stack";
+};
+
+function Choice({ selected, onClick, label, hint, icon, type = "radio", layout = "row" }: ChoiceProps) {
+  const stack = layout === "stack";
   return (
     <button
       type="button"
       role={type}
       aria-checked={selected}
       onClick={onClick}
-      className={`flex w-full items-start gap-3 rounded-[18px] border-2 p-4 text-left transition-colors md:p-5 ${
-        selected ? "border-[#ccea8d] bg-[#ccea8d]/10" : "border-white/10 bg-white/[0.03] hover:border-white/30"
-      }`}
+      className={`group relative flex w-full grow rounded-[20px] border-2 transition-[border-color,background-color,transform] duration-200 active:scale-[0.99] ${
+        stack ? "flex-col items-center gap-3 px-2 pb-5 pt-7 text-center" : "items-center gap-4 p-4 text-left md:p-5"
+      } ${selected ? "border-[#ccea8d] bg-[#ccea8d]/10" : "border-white/10 bg-white/[0.03] hover:border-white/30 hover:bg-white/[0.06]"}`}
     >
+      {icon && <Icon name={icon} className={stack ? "h-16 w-16 md:h-20 md:w-20" : "h-12 w-12 md:h-14 md:w-14"} />}
+      <span className={stack ? "" : "min-w-0 flex-1"}>
+        <span className="block text-[1.08rem] font-semibold leading-snug text-fg">{label}</span>
+        {hint && <span className="mt-1 block text-[0.98rem] leading-snug text-muted">{hint}</span>}
+      </span>
       <span
         aria-hidden="true"
-        className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center border-2 ${type === "radio" ? "rounded-full" : "rounded-[7px]"} ${
-          selected ? "border-[#ccea8d] bg-[#ccea8d]" : "border-white/40"
-        }`}
+        className={`flex h-6 w-6 shrink-0 items-center justify-center border-2 transition-colors ${type === "radio" ? "rounded-full" : "rounded-[7px]"} ${
+          selected ? "border-[#ccea8d] bg-[#ccea8d]" : "border-white/30"
+        } ${stack ? "absolute right-3 top-3" : ""}`}
       >
         {selected && (
           <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="#1d1f21" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
@@ -97,13 +115,11 @@ function Choice({ selected, onClick, label, hint, type = "radio" }: { selected: 
           </svg>
         )}
       </span>
-      <span>
-        <span className="block text-[1.08rem] font-semibold leading-snug text-fg">{label}</span>
-        {hint && <span className="mt-1 block text-[0.98rem] leading-snug text-muted">{hint}</span>}
-      </span>
     </button>
   );
 }
+
+const included = ["Cleared at 1cm of snow", "Photo log after every visit", "Dispatch alert before we arrive", "Driveway marker picket"];
 
 export default function SnowCalculator({ formId }: { formId: string }) {
   const [step, setStep] = useState(0);
@@ -161,17 +177,17 @@ export default function SnowCalculator({ formId }: { formId: string }) {
 
         {step === 0 && (
           <div role="radiogroup" aria-label={stepTitles[0]} className="mt-6 grid gap-3">
-            <Choice selected={scope === "driveway"} onClick={() => setScope("driveway")} label="Driveway and sidewalks" hint="The full season pass most homes choose" />
-            <Choice selected={scope === "sidewalk"} onClick={() => setScope("sidewalk")} label="Sidewalks only" hint="For lane homes: the city sidewalk and your front walk, no driveway" />
+            <Choice selected={scope === "driveway"} onClick={() => setScope("driveway")} icon="drivewayWalk" label="Driveway and sidewalks" hint="The full season pass most homes choose" />
+            <Choice selected={scope === "sidewalk"} onClick={() => setScope("sidewalk")} icon="walkOnly" label="Sidewalks only" hint="For lane homes: the city sidewalk and your front walk, no driveway" />
           </div>
         )}
 
         {step === 1 && (
           <>
             <p className="mt-6 text-[1.05rem] font-semibold text-fg">How wide is it?</p>
-            <div role="radiogroup" aria-label="Driveway size" className="mt-3 grid gap-3 sm:grid-cols-3">
+            <div role="radiogroup" aria-label="Driveway size" className="mt-3 grid grid-cols-3 gap-2 md:gap-3">
               {sizes.map((option) => (
-                <Choice key={option.id} selected={size === option.id} onClick={() => setSize(option.id)} label={option.label} hint={option.hint} />
+                <Choice key={option.id} layout="stack" icon={option.icon} selected={size === option.id} onClick={() => setSize(option.id)} label={option.label} hint={option.hint} />
               ))}
             </div>
             <p className="mt-7 text-[1.05rem] font-semibold text-fg">What is it made of?</p>
@@ -203,8 +219,8 @@ export default function SnowCalculator({ formId }: { formId: string }) {
                 const selected = picked.includes(extra.id);
                 const sqft = areas[extra.id] ?? extra.start ?? 0;
                 return (
-                  <div key={extra.id}>
-                    <Choice type="checkbox" selected={selected} onClick={() => toggleExtra(extra.id)} label={extra.label} hint={extra.hint} />
+                  <div key={extra.id} className="flex flex-col">
+                    <Choice type="checkbox" icon={extra.icon} selected={selected} onClick={() => toggleExtra(extra.id)} label={extra.label} hint={extra.hint} />
                     {selected && extra.start && (
                       <div className="px-1 pb-2 pt-3">
                         <label htmlFor={`area-${extra.id}`} className="flex justify-between text-[0.98rem] text-muted">
@@ -239,7 +255,7 @@ export default function SnowCalculator({ formId }: { formId: string }) {
           <>
             <p className="mt-3 text-[1.05rem] leading-relaxed text-muted">A monthly add-on that keeps your driveway and walks from icing over between snowfalls.</p>
             <div role="radiogroup" aria-label="Ice melt subscription" className="mt-3 grid gap-3 sm:grid-cols-2">
-              <Choice selected={iceMelt} onClick={() => setIceMelt(true)} label={`Yes, add it for ${money(tier.iceMelt)} a month`} hint="Applied after each visit, up to 4 visits a month. Cancel anytime." />
+              <Choice icon="iceMelt" selected={iceMelt} onClick={() => setIceMelt(true)} label={`Yes, add it for ${money(tier.iceMelt)} a month`} hint="Applied after each visit, up to 4 visits a month. Cancel anytime." />
               <Choice selected={!iceMelt} onClick={() => setIceMelt(false)} label="No thanks" hint="You can add it later in the season" />
             </div>
           </>
@@ -260,7 +276,14 @@ export default function SnowCalculator({ formId }: { formId: string }) {
           </>
         )}
 
-        <div className="mt-8 flex flex-wrap items-center gap-3">
+        {!done && (
+          <p className="mt-7 flex items-center justify-between gap-3 rounded-[16px] bg-[#1d1f21] px-5 py-3.5 lg:hidden" aria-hidden="true">
+            <span className="text-[0.98rem] text-muted">Your ballpark</span>
+            <span className="to-display whitespace-nowrap text-[1.2rem] text-accent tabular-nums">{custom ? "Custom quote" : `~$${ballpark.toLocaleString("en-CA")} / month`}</span>
+          </p>
+        )}
+
+        <div className="mt-6 flex flex-wrap items-center gap-3 lg:mt-8">
           {(position > 0 || done) && (
             <button type="button" onClick={() => (done ? setStep(steps[steps.length - 1]) : go(-1))} className="to-btn to-btn-quiet">
               Back
@@ -322,7 +345,21 @@ export default function SnowCalculator({ formId }: { formId: string }) {
         {(hasQuoted || custom) && <p className="mt-4 text-[0.98rem] leading-relaxed text-muted">Anything marked “Quoted” needs a look first, so we price it with your pass after you sign up.</p>}
         {iceMelt && <p className="mt-4 text-[0.98rem] leading-relaxed text-muted">Ice melt is billed monthly on its own and can be cancelled anytime.</p>}
 
-        <p className="mt-auto pt-6 text-[0.92rem] leading-relaxed text-muted">This is an estimate, not a quote. Your exact rate depends on the measured size of your property and how easy it is to reach, and is confirmed in writing before the season starts.</p>
+        <div className="mt-auto pt-7">
+          <p className="text-[0.98rem] font-semibold text-fg">Every pass includes</p>
+          <ul className="mt-3 grid gap-2 text-[0.98rem] text-muted">
+            {included.map((item) => (
+              <li key={item} className="flex items-center gap-2.5">
+                <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0" fill="none" stroke="#ccea8d" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M3 8.5 6.5 12 13 4.5" />
+                </svg>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <p className="pt-6 text-[0.92rem] leading-relaxed text-muted">This is an estimate, not a quote. Your exact rate depends on the measured size of your property and how easy it is to reach, and is confirmed in writing before the season starts.</p>
       </div>
     </div>
   );

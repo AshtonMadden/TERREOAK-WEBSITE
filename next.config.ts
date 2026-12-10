@@ -55,7 +55,10 @@ const nextConfig: NextConfig = {
         // MCP Server Card at its standard address.
         { source: "/.well-known/mcp/server-card.json", destination: "/agent/server-card" },
       ],
-      afterFiles: [],
+      afterFiles: [
+        // The 3D Christmas card emailed to snow clients. Add ?to=Name to greet someone by name.
+        { source: "/card", destination: "/card.html" },
+      ],
       fallback: [],
     };
   },

@@ -91,7 +91,7 @@ const sections: ArticleSection[] = [
 const related = [
   { label: "Residential snow removal", href: "/residential-snow-removal", desc: "Flat-rate season passes for driveways and front sidewalks in South Calgary." },
   { label: "Commercial grounds maintenance", href: "/commercial-grounds-maintenance", desc: "Snow and ice management for condos, HOAs and business parks." },
-  { label: "Irrigation blowouts", href: "/irrigation-blowouts", desc: "Winterize your sprinkler system before the hard freeze." },
+  { label: "Snow shovelling risks and fines", href: "/blog/snow-shovelling-risks-and-fines-calgary", desc: "What Calgary’s bylaw expects and what it costs to miss it." },
 ];
 
 export default function Page() {

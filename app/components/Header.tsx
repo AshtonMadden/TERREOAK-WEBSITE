@@ -67,8 +67,6 @@ export default function Header() {
     "/commercial-grounds-maintenance": { label: "Request a proposal", href: "#commercial-form" },
     "/commercial-snow-removal": { label: "Request a proposal", href: "#commercial-snow-form" },
     "/spring-cleanup-calgary": { label: "Get a free quote", href: "#spring-cleanup-form" },
-    "/fall-cleanup": { label: "Book fall cleanup", href: "https://clienthub.getjobber.com/booking/6ba7fcc7-4c40-4f17-9235-428046e21db6" },
-    "/irrigation-blowouts": { label: "Book a blowout", href: "#blowout-form" },
     "/hardscaping": { label: "Request a proposal", href: "#hardscape-form" },
     "/hardscaping/paver-patios-artificial-turf": { label: "Get a free quote", href: "#patio-form" },
     "/hardscaping/retaining-walls": { label: "Get a free quote", href: "#wall-form" },

@@ -68,6 +68,9 @@ const nextConfig: NextConfig = {
       { source: "/snow-removal", destination: "/residential-snow-removal", permanent: true },
       // The old pricing page now goes to the snow removal page.
       { source: "/snow-removal-cost-calgary", destination: "/residential-snow-removal", permanent: true },
+      // Services we no longer offer.
+      { source: "/fall-cleanup", destination: "/", permanent: true },
+      { source: "/irrigation-blowouts", destination: "/landscape-installs/irrigation-installation", permanent: true },
       // Pages from the previous site that were replaced by new ones.
       { source: "/hardscaping/paving-stones-calgary", destination: "/hardscaping/paver-patios-artificial-turf", permanent: true },
       { source: "/hardscaping/retaining-walls-calgary", destination: "/hardscaping/retaining-walls", permanent: true },

@@ -7,8 +7,6 @@ const byService: Record<string, IconName> = {
   "/softscapes": "sprout",
   "/residential-snow-removal": "snowflake",
   "/spring-cleanup-calgary": "rake",
-  "/fall-cleanup": "leaf",
-  "/irrigation-blowouts": "sprinkler",
   "/commercial-grounds-maintenance": "building",
 };
 

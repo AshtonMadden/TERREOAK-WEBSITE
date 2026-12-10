@@ -44,20 +44,6 @@ export const services = [
   },
   {
     id: "06",
-    title: "Fall Cleanup",
-    description:
-      "Comprehensive leaf cleanup, final mow, and winter preparation to protect your property during the freeze.",
-    href: "/fall-cleanup",
-  },
-  {
-    id: "07",
-    title: "Irrigation Blowouts",
-    description:
-      "Professional sprinkler system winterization using high-volume compressed air to prevent freezing.",
-    href: "/irrigation-blowouts",
-  },
-  {
-    id: "08",
     title: "Commercial Maintenance",
     description:
       "Professional groundskeeping and 24/7 priority snow removal for commercial property managers.",

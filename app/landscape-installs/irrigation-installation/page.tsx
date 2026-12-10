@@ -47,7 +47,7 @@ const faqs = [
   },
   {
     q: "Does an irrigation system need to be winterized?",
-    a: "Yes. In Calgary every system needs to be blown out with compressed air before the ground freezes, or water left in the lines can crack pipes, valves and heads. We offer irrigation blowouts every fall.",
+    a: "Yes. In Calgary every system needs to be blown out with compressed air before the ground freezes, or water left in the lines can crack pipes, valves and heads.",
   },
   {
     q: "Is drip irrigation or sprinklers better?",
@@ -86,8 +86,8 @@ export default function Page() {
         imageAlt="Aerial view of a Calgary backyard with newly laid sod being watered"
       >
         <Button href="#irrigation-form">Get a free quote</Button>
-        <Button href="/irrigation-blowouts" variant="quiet" className="bg-white/5 backdrop-blur-sm">
-          Irrigation blowouts
+        <Button href="/landscape-installs" variant="quiet" className="bg-white/5 backdrop-blur-sm">
+          All landscape installs
         </Button>
       </PageHero>
 
@@ -127,11 +127,7 @@ export default function Page() {
               An irrigation system in Calgary has to be winterized every fall. Water left in the lines freezes, expands and cracks pipes, valves and heads.
             </p>
             <p className="mt-4 text-[1.08rem] leading-relaxed text-muted">
-              We do{" "}
-              <Link href="/irrigation-blowouts" className="to-link">
-                irrigation blowouts
-              </Link>{" "}
-              each fall, clearing every zone with compressed air before the hard freeze, so the system we install is one we can keep looking after.
+              Have every zone cleared with compressed air before the hard freeze each year.
             </p>
           </article>
         </div>

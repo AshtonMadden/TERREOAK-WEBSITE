@@ -19,8 +19,6 @@ const routes: { path: string; priority: number; changeFrequency: "weekly" | "mon
   { path: "/commercial-grounds-maintenance", priority: 0.9, changeFrequency: "monthly" },
   { path: "/commercial-snow-removal", priority: 0.9, changeFrequency: "monthly" },
   { path: "/spring-cleanup-calgary", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/fall-cleanup", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/irrigation-blowouts", priority: 0.8, changeFrequency: "monthly" },
   { path: "/our-process", priority: 0.7, changeFrequency: "monthly" },
   { path: "/projects", priority: 0.8, changeFrequency: "monthly" },
   { path: "/projects/commercial-rock-bed-conversion", priority: 0.7, changeFrequency: "yearly" },

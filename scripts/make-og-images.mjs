@@ -21,8 +21,6 @@ const sources = {
   "/softscapes": "images/softscaping-river-rock-hostas.jpg",
   "/commercial-grounds-maintenance": "commercial-lawn-mowing.JPG",
   "/spring-cleanup-calgary": "spring-cleanup-pics/calgary-spring-cleanup-after.jpg",
-  "/fall-cleanup": "spring-cleanup-pics/Calgary-Leaf-Cleanup.JPG",
-  "/irrigation-blowouts": "images/irrigation-hero.jpg",
   "/our-process": "Landscape web page pics/lawn-relevel-calgary.JPG",
   "/projects": "Landscape web page pics/Techo-Bloc-pavers-river-rock.JPG",
   "/projects/cranston-landscape-makeover": "projects/cranston-makeover/hero-aerial.jpg",

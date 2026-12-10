@@ -61,14 +61,7 @@ export const nav: NavGroup[] = [
     ],
   },
   { label: "Snow removal", href: "/residential-snow-removal" },
-  {
-    label: "Seasonal",
-    items: [
-      { label: "Spring cleanup", href: "/spring-cleanup-calgary", desc: "Power raking, aeration and first mow" },
-      { label: "Fall cleanup", href: "/fall-cleanup", desc: "Leaf removal and winter prep" },
-      { label: "Irrigation blowouts", href: "/irrigation-blowouts", desc: "Sprinkler winterization" },
-    ],
-  },
+  { label: "Spring cleanup", href: "/spring-cleanup-calgary" },
   {
     label: "Commercial",
     items: [

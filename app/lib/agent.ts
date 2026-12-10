@@ -18,8 +18,6 @@ export const services = [
   { name: "Irrigation installation", path: "/landscape-installs/irrigation-installation", form: "/landscape-installs/irrigation-installation#irrigation-form", summary: "Lawn sprinkler zones, drip irrigation for beds and smart controllers." },
   { name: "Softscapes", path: "/softscapes", form: "/softscapes#softscape-form", summary: "Sod, garden beds, tree and shrub planting, mulch and topsoil." },
   { name: "Spring cleanup", path: "/spring-cleanup-calgary", form: "/spring-cleanup-calgary#spring-cleanup-form", summary: "Core aeration, power raking and debris removal." },
-  { name: "Fall cleanup", path: "/fall-cleanup", form: "/fall-cleanup", summary: "Leaf removal, final mow and winter lawn prep." },
-  { name: "Irrigation blowouts", path: "/irrigation-blowouts", form: "/irrigation-blowouts#blowout-form", summary: "Sprinkler system winterization." },
 ] as const;
 
 const abs = (path: string) => `${site.url}${path}`;

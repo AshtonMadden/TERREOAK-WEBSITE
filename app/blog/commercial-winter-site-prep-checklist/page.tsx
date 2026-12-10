@@ -195,7 +195,7 @@ const faqs = [
 const related = [
   { label: "Commercial snow removal", href: "/commercial-snow-removal", desc: "Starts with a site assessment and a plan for your property." },
   { label: "Snow contracts: a property manager’s guide", href: "/blog/commercial-snow-removal-calgary-guide", desc: "Contract types, triggers and 10 questions to ask." },
-  { label: "Irrigation blowouts", href: "/irrigation-blowouts", desc: "Winterize the sprinkler system before the hard freeze." },
+  { label: "Commercial grounds maintenance", href: "/commercial-grounds-maintenance", desc: "One contract for your grounds, year round." },
 ];
 
 export default function Page() {

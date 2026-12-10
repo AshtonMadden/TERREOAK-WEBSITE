@@ -13,8 +13,6 @@ const services = [
   { name: "Softscapes", href: "/softscapes" },
   { name: "Residential snow removal", href: "/residential-snow-removal" },
   { name: "Spring cleanup", href: "/spring-cleanup-calgary" },
-  { name: "Fall cleanup", href: "/fall-cleanup" },
-  { name: "Irrigation blowouts", href: "/irrigation-blowouts" },
   { name: "Commercial maintenance", href: "/commercial-grounds-maintenance" },
 ];
 

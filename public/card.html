@@ -46,9 +46,13 @@ main{position:relative;height:100%;display:grid;grid-template-rows:minmax(0,1fr)
 .bulb:nth-child(2n){animation-delay:-1.2s}
 .bulb:nth-child(3n){animation-delay:-2s}
 @keyframes tw{to{opacity:.35}}
-#btn{margin:8px 0 max(26px,env(safe-area-inset-bottom));min-height:48px;padding:0 28px;border:0;border-radius:24px;background:var(--lime);color:#003d37;font-weight:800;cursor:pointer;z-index:2}
+.bar{display:flex;gap:10px;margin:8px 0 max(26px,env(safe-area-inset-bottom));z-index:2}
+#snd{width:48px;height:48px;padding:12px;border:0;border-radius:50%;background:#005148;color:#fff;cursor:pointer}
+#snd[aria-pressed=true] .off{display:none}
+#snd[aria-pressed=false]{background:#4d6f6a}
+#btn{min-height:48px;padding:0 28px;border:0;border-radius:24px;background:var(--lime);color:#003d37;font-weight:800;cursor:pointer;z-index:2}
 #btn:hover{background:#fff}
-#btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#btn:focus-visible,#snd:focus-visible{outline:3px solid #019587;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -99,7 +103,7 @@ main{position:relative;height:100%;display:grid;grid-template-rows:minmax(0,1fr)
     </div>
   </div>
 </div></div></div>
-<button id="btn" aria-expanded="false" aria-controls="msg">Open your card</button>
+<div class="bar"><button id="btn" aria-expanded="false" aria-controls="msg">Open your card</button><button id="snd" aria-pressed="true" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="3" fill="currentColor"/><circle cx="16.5" cy="16" r="3" fill="currentColor"/><path class="off" d="M3 3l18 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
 </main>
 <script>
 {
@@ -116,7 +120,36 @@ const tree=(x,y,s,c,d)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d
 $('trees').innerHTML=[[28,256,.9],[76,250,1.15],[128,248,.8],[272,248,1.05],[322,250,1.3],[374,256,.95]].map(([x,y,s])=>tree(x,y,s,'#0b7468','#075b52')).join('');
 $('big').innerHTML=tree(58,292,1.5,'#12806a','#0a5f50')+[[40,262],[70,254],[52,236],[76,272],[62,212],[46,276]].map(([x,y],i)=>`<circle class="bulb" cx="${x}" cy="${y}" r="4" fill="${['#ef4a55','#ffe08a','#ccea8d'][i%3]}"/>`).join('')+'<path d="M58 115l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1Z" fill="#ffe08a"/>';
 $('bulbs').innerHTML=Array.from({length:13},(_,i)=>{const t=i/12,x=100+t*174,y=184-78*(1-Math.abs(t*2-1))+10;return`<circle class="bulb" cx="${x}" cy="${y}" r="3.6" fill="${['#ef4a55','#ffe08a','#ccea8d'][i%3]}"/>`}).join('');
-const toggle=()=>{const o=root.classList.toggle('open');$('btn').textContent=o?'Close card':'Open your card';$('btn').setAttribute('aria-expanded',o);$('msg').setAttribute('aria-hidden',!o)};
+// Music box: Jingle Bells (1857) and Deck the Halls (traditional), both public domain, played live by the browser.
+const jingle='E5 1 E5 1 E5 2|E5 1 E5 1 E5 2|E5 1 G5 1 C5 1.5 D5 .5|E5 4|F5 1 F5 1 F5 1.5 F5 .5|F5 1 E5 1 E5 1 E5 .5 E5 .5|',
+deckA='G5 1.5 F5 .5 E5 1 D5 1|C5 1 D5 1 E5 1 C5 1|',deckB='D5 .5 E5 .5 F5 .5 D5 .5 E5 1.5 D5 .5|C5 1 B4 1 C5 2|';
+const tune=(jingle+'E5 1 D5 1 D5 1 E5 1|D5 2 G5 2|'+jingle+'G5 1 G5 1 F5 1 D5 1|C5 4|'+deckA+deckB+deckA+deckB+
+'D5 1.5 E5 .5 F5 1 D5 1|E5 1.5 F5 .5 G5 1 D5 1|E5 .5 F#5 .5 G5 1 A5 .5 B5 .5 C6 1|B5 1 A5 1 G5 2|'+deckA+'A5 .5 A5 .5 A5 .5 A5 .5 G5 1.5 F5 .5|E5 1 D5 1 C5 2').split('|');
+const chords='CC CC CC CC FF CC GG GG CC CC CC CC FF CC GG CC CC CC GC GC CC CC GC GC GG CG CG GG CC CC FC GC'.split(' ');
+const semi={C:0,D:2,E:4,F:5,'F#':6,G:7,A:9,B:11},hz=n=>440*2**((semi[n.slice(0,-1)]+12*(+n.slice(-1)+1)-69)/12);
+const score=[],backing={C:['C3','G3','E4'],F:['F3','A3','C4'],G:['G3','B3','D4']};
+tune.forEach((bar,i)=>{
+  let b=i*4;const p=bar.split(' ');
+  for(let k=0;k<p.length;k+=2){score.push([b,hz(p[k]),.2,1.5]);b+=+p[k+1]}
+  [...chords[i]].forEach((ch,h)=>{const[r,m,t]=backing[ch],s=i*4+h*2;score.push([s,hz(r),.11,1.3],[s+1,hz(m),.05,.9],[s+1,hz(t),.05,.9])})});
+score.sort((a,b)=>a[0]-b[0]);
+const BEAT=.4,LOOP=tune.length*4+4;
+const pluck=(ac,out,t,f,v,d)=>{for(const[m,a,l]of[[1,1,1],[2,.28,.6],[4.1,.1,.25]]){const o=ac.createOscillator(),e=ac.createGain();o.frequency.value=f*m;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v*a,t+.006);e.gain.exponentialRampToValueAtTime(.0001,t+d*l);o.connect(e).connect(out);o.start(t);o.stop(t+d*l+.02)}};
+let ac,bus,timer,idx,t0,on=true;
+const stop=()=>{clearInterval(timer);timer=0;if(bus){bus.gain.setTargetAtTime(0,ac.currentTime,.12);bus=null}};
+const tick=()=>{
+  if(ac.state!=='running')return;
+  while(true){const n=score[idx%score.length],t=t0+(n[0]+LOOP*Math.floor(idx/score.length))*BEAT;if(t>ac.currentTime+1.2)break;if(t>ac.currentTime-.05)pluck(ac,bus,Math.max(t,ac.currentTime),n[1],n[2],n[3]);idx++}};
+const play=()=>{
+  if(!on||timer||!root.classList.contains('open'))return;
+  try{
+    ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume().catch(()=>{});
+    bus=ac.createGain();bus.gain.value=1.6;bus.connect(ac.destination);
+    idx=0;t0=ac.currentTime+.9;timer=setInterval(tick,200);
+  }catch(e){}};
+$('snd').addEventListener('click',()=>{on=!on;$('snd').setAttribute('aria-pressed',on);on?play():stop()});
+document.addEventListener('visibilitychange',()=>{if(ac&&timer)(document.hidden?ac.suspend():ac.resume()).catch(()=>{})});
+const toggle=()=>{const o=root.classList.toggle('open');$('btn').textContent=o?'Close card':'Open your card';$('btn').setAttribute('aria-expanded',o);$('msg').setAttribute('aria-hidden',!o);o?play():stop()};
 $('btn').addEventListener('click',toggle);
 // Drag or move the pointer to look around the card; a short tap opens it.
 let px=0,py=0,x=0,y=0,sx=0,sy=0;

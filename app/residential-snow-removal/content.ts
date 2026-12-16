@@ -78,10 +78,10 @@ export const zones = [
 // and tiles on the page all follow from them.
 export const season = {
   label: "2026–2027",
-  totalCm: 30,
+  totalCm: 42,
   averageCm: 129,
-  lastSnowfallCm: 30,
-  visits: 1,
+  biggestSnowfallCm: 30,
+  visits: 5,
 };
 
 

@@ -3,17 +3,17 @@
 import { useEffect, useState } from "react";
 
 /**
- * Storm alert shown at the top of the snow page. Edit the text here when the forecast changes.
- * It hides itself after `expires` so an old warning never lingers; set `active` to false to
- * take it down sooner.
+ * Notice shown at the top of the snow page: a storm alert, or (as now) that the season is full.
+ * Edit the text here when it changes. It hides itself after `expires` so an old notice never
+ * lingers; set `active` to false to take it down sooner.
  */
 export const stormAlert = {
   active: true,
-  /** When the banner stops showing: noon on Sunday, November 22, 2026, Calgary time. */
-  expires: "2026-11-22T19:00:00Z",
-  title: "Snow in the forecast",
-  text: "We might get 1 cm overnight.",
-  linkLabel: "Need a pass? Fill out the form",
+  /** When the banner stops showing: the end of the 2026–2027 season, April 30, 2027, Calgary time. */
+  expires: "2027-05-01T06:00:00Z",
+  title: "Fully booked for this snow season",
+  text: "We have no residential spots left this winter. Want one for next year? Reach out and we’ll save you a spot.",
+  linkLabel: "Save my spot for next year",
   linkHref: "#seasonal-form",
 };
 

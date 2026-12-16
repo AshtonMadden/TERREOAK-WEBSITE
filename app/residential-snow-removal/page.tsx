@@ -18,7 +18,6 @@ import { snowFaqs } from "./faqs";
 import ClampText from "../components/ClampText";
 import ReadMore from "../components/ReadMore";
 import StickyCta from "../components/StickyCta";
-import OfferPopup from "../components/OfferPopup";
 import { RouteCheck } from "./SnowClient";
 
 const path = "/residential-snow-removal";
@@ -184,8 +183,10 @@ export default function ResidentialSnowRemovalPage() {
       <Band id="seasonal-form" surface="snow">
         <div className="grid gap-x-20 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div>
-            <h2 className="to-display to-h2">Sign up for your season pass</h2>
-            <p className="to-body mt-6">Tell us about your property and we’ll get back to you the same day.</p>
+            <h2 className="to-display to-h2">Save your spot for next winter</h2>
+            <p className="to-body mt-6">
+              We’re fully booked for the {season.label} season. Tell us about your property and we’ll hold a spot on the route for you next year, and reach out before the first snowfall.
+            </p>
             <div className="mt-8 rounded-[24px] bg-[#019587]/12 p-6">
               <h3 className="text-[1.2rem] font-semibold text-fg">Important service expectation</h3>
               <p className="mt-2 text-[1.08rem] leading-relaxed text-muted">
@@ -436,7 +437,7 @@ export default function ResidentialSnowRemovalPage() {
                 {[
                   { label: "Season average", value: `${season.averageCm} cm`, primary: false },
                   { label: "Current total", value: `${season.totalCm} cm`, primary: true },
-                  { label: "Last snowfall", value: season.lastSnowfallCm > 0 ? `${season.lastSnowfallCm} cm` : "None yet", primary: false },
+                  { label: "Biggest snowfall", value: season.biggestSnowfallCm > 0 ? `${season.biggestSnowfallCm} cm` : "None yet", primary: false },
                   { label: "Visits to date", value: String(season.visits), primary: false },
                 ].map((item) => (
                   <div key={item.label} className={`rounded-[16px] px-4 py-2.5 md:rounded-[20px] md:px-5 md:py-5 ${item.primary ? "bg-brand text-brand-deep" : "bg-white/[0.05]"}`}>
@@ -547,20 +548,6 @@ export default function ResidentialSnowRemovalPage() {
       </BlogCta>
 
       <StickyCta targetId="seasonal-form" label="Reserve a season pass" />
-      <OfferPopup
-        offer={{
-          id: "snow-upfront",
-          label: "Season pass offer",
-          highlight: "10% off",
-          title: "Pay for your season upfront and save 10%.",
-          text: "Pay in full when you sign up and we take 10% off your snow removal season pass. One payment, and your winter is handled.",
-          cta: "Claim 10% off",
-          formId: "seasonal-form",
-          photo: "/Snow Page web pics/Residential-snow-removal.JPG",
-          photoAlt: "Edge of a freshly cleared Calgary driveway",
-          graphic: { src: "/brand/snow-picket.png", alt: "TERREOAK snow picket", width: 169, height: 490 },
-        }}
-      />
     </main>
   );
 }

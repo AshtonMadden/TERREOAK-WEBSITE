@@ -13,7 +13,7 @@ export const stormAlert = {
   expires: "2027-05-01T06:00:00Z",
   title: "Fully booked for this snow season",
   text: "We have no residential spots left this winter. Want one for next year? Reach out and we’ll save you a spot.",
-  linkLabel: "Save my spot for next year",
+  linkLabel: "Join the waitlist for next year",
   linkHref: "#seasonal-form",
 };
 

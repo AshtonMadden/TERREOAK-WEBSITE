@@ -8,6 +8,7 @@ import path from "node:path";
 const sources = {
   "/": "hardscaping/calgary-fire-pit-patio.jpg",
   "/residential-snow-removal": "images/snow-removal/hero-poster.jpg",
+  "/residential-snow-removal/client-waitlist": "images/snow-removal/hero-poster.jpg",
   "/landscape-installs": "Calgary-landscape-design-build-patio.JPG",
   "/hardscaping": "hardscaping/calgary-fire-pit-patio.jpg",
   "/hardscaping/paver-patios-artificial-turf": "hardscaping/calgary-fire-pit-patio.jpg",

@@ -63,7 +63,8 @@ export default function Header() {
 
   // The header button goes to the form that matches the page you are on.
   const pageCtas: Record<string, { label: string; href: string }> = {
-    "/residential-snow-removal": { label: "Reserve a season pass", href: "#seasonal-form" },
+    "/residential-snow-removal": { label: "Join the waitlist", href: "#seasonal-form" },
+    "/residential-snow-removal/client-waitlist": { label: "Join the waitlist", href: "#waitlist-form" },
     "/commercial-grounds-maintenance": { label: "Request a proposal", href: "#commercial-form" },
     "/commercial-snow-removal": { label: "Request a proposal", href: "#commercial-snow-form" },
     "/spring-cleanup-calgary": { label: "Get a free quote", href: "#spring-cleanup-form" },
@@ -77,7 +78,7 @@ export default function Header() {
     "/softscapes": { label: "Request a proposal", href: "#softscape-form" },
     "/landscape-installs": { label: "Request a proposal", href: "#landscape-form" },
   };
-  const cta = pageCtas[pathname] ?? (pathname.startsWith("/snow-removal/") ? { label: "Reserve a season pass", href: "#seasonal-form" } : { label: "Request an estimate", href: "/#home-form" });
+  const cta = pageCtas[pathname] ?? (pathname.startsWith("/snow-removal/") ? { label: "Join the waitlist", href: "#seasonal-form" } : { label: "Request an estimate", href: "/#home-form" });
 
   const isActive = (href?: string, items?: { href: string; children?: { href: string }[] }[]) =>
     href ? pathname === href : !!items?.some((i) => pathname === i.href || i.children?.some((c) => pathname === c.href));

@@ -75,7 +75,7 @@ export default async function Page({ params }: Props) {
         video="/videos/calgary-snow-removal-drone.mp4"
         poster="/images/snow-removal/hero-poster.jpg"
       >
-        <Button href="#seasonal-form">Reserve a season pass</Button>
+        <Button href="#seasonal-form">Join the waitlist</Button>
         <Button href="/residential-snow-removal" variant="quiet" className="bg-white/5 backdrop-blur-sm">
           See passes and details
         </Button>
@@ -103,8 +103,8 @@ export default async function Page({ params }: Props) {
 
       <FormBand
         id="seasonal-form"
-        title={`Reserve your ${name} season pass`}
-        lead={`Tell us your address and we’ll confirm your spot on the ${zone} route. We respond the same day.`}
+        title={`Join the ${name} waitlist`}
+        lead={`We’re fully booked this winter. Tell us your address and we’ll hold a spot for you on the ${zone} route next season.`}
         form={jobberForm}
       >
         <p className="mt-6 text-[1.08rem] text-[#50565b]">
@@ -143,7 +143,7 @@ export default async function Page({ params }: Props) {
         </ul>
       </Band>
 
-      <StickyCta targetId="seasonal-form" label="Reserve a season pass" />
+      <StickyCta targetId="seasonal-form" label="Join the waitlist" />
     </main>
   );
 }

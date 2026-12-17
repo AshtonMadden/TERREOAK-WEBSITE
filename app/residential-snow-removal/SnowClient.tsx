@@ -44,7 +44,7 @@ export function RouteCheck() {
               <strong className="font-semibold text-accent">Yes.</strong> {choice} is on our {zone.name.toLowerCase().replace("calgary", "Calgary")} route. Capacity is capped each season.
             </p>
             <a href="#seasonal-form" className="to-btn to-btn-primary mt-4 w-full">
-              Reserve a season pass
+              Join the waitlist
             </a>
           </>
         )}

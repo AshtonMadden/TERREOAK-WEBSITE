@@ -48,7 +48,7 @@ export function checkSnowRoute(community: string) {
   if (zone) {
     const area = zone.areas.find((name) => name.toLowerCase() === wanted) ?? community;
     const page = communityPath(area);
-    return { community: area, onRoute: true, zone: zone.name, ...(page ? { page: abs(page) } : {}), next: `Reserve a season pass at ${abs("/residential-snow-removal#seasonal-form")}` };
+    return { community: area, onRoute: true, zone: zone.name, ...(page ? { page: abs(page) } : {}), next: `Join the waitlist at ${abs("/residential-snow-removal#seasonal-form")}` };
   }
   return {
     community,

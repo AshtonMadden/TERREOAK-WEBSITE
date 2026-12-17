@@ -129,7 +129,7 @@ export default function ResidentialSnowRemovalPage() {
                 One season, one price, zero surprises. We clear your driveway and front sidewalk whenever 1cm falls, email you before the crew arrives, and send photos when the job is done.
               </p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <Button href="#seasonal-form">Reserve a season pass</Button>
+                <Button href="#seasonal-form">Join the waitlist</Button>
                 <Button href="#how-it-works" variant="quiet" className="bg-white/5 backdrop-blur-sm">
                   See how it works
                 </Button>
@@ -228,7 +228,7 @@ export default function ResidentialSnowRemovalPage() {
               </ReadMore>
             </div>
             <div className="mt-8">
-              <Button href="#seasonal-form">Reserve a season pass</Button>
+              <Button href="#seasonal-form">Join the waitlist</Button>
             </div>
           </div>
           <figure className="mx-auto w-full max-w-md">
@@ -301,7 +301,7 @@ export default function ResidentialSnowRemovalPage() {
               {pass.payment && <p className="mt-7 text-[1.08rem] text-muted">{pass.payment}</p>}
               <div className="mt-auto pt-8">
                 <Button href="#seasonal-form" variant={i === 0 ? "primary" : "quiet"}>
-                  {i === 0 ? "Reserve a season pass" : "Ask about a short-term pass"}
+                  {i === 0 ? "Join the waitlist" : "Ask about a short-term pass"}
                 </Button>
               </div>
             </article>
@@ -547,7 +547,7 @@ export default function ResidentialSnowRemovalPage() {
         </Button>
       </BlogCta>
 
-      <StickyCta targetId="seasonal-form" label="Reserve a season pass" />
+      <StickyCta targetId="seasonal-form" label="Join the waitlist" />
     </main>
   );
 }

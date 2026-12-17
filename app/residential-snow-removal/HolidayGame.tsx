@@ -499,7 +499,7 @@ export default function HolidayGame() {
               </button>
               {status === "over" && (
                 <a href="#seasonal-form" className="to-btn to-btn-quiet">
-                  Reserve a season pass
+                  Join the waitlist
                 </a>
               )}
             </div>

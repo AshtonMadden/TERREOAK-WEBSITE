@@ -202,7 +202,7 @@ export const shovellingPost: Article = {
   "cta": {
     "title": "Put the shovel down this winter",
     "text": "One flat rate for the winter. We clear at 1 cm and come back every 24 hours while it’s snowing.",
-    "label": "Reserve a season pass",
+    "label": "Join the waitlist",
     "href": "/residential-snow-removal#seasonal-form"
   },
   "path": "/blog/snow-shovelling-risks-and-fines-calgary"

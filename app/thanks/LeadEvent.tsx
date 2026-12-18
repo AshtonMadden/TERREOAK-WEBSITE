@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { track } from "../lib/analytics";
 
 // Which lead form sent the visitor here. Set per form in Jobber's redirect, e.g. /thanks?form=snow
 const forms: Record<string, string> = {
@@ -13,9 +14,8 @@ const forms: Record<string, string> = {
 };
 
 /**
- * Tells Google Tag Manager a lead form was submitted. Fires once per visit to the thank-you page
- * (a refresh or the back button doesn't count again). Use the "generate_lead" event as the
- * conversion trigger in Tag Manager.
+ * Reports a submitted lead form to Google Analytics and Google Tag Manager as "generate_lead".
+ * Fires once per visit to the thank-you page (a refresh or the back button doesn't count again).
  */
 export default function LeadEvent() {
   useEffect(() => {
@@ -27,9 +27,7 @@ export default function LeadEvent() {
     } catch {
       // Private browsing: still record the lead.
     }
-    const w = window as typeof window & { dataLayer?: unknown[] };
-    w.dataLayer = w.dataLayer || [];
-    w.dataLayer.push({ event: "generate_lead", lead_form: key || "unspecified", lead_service: forms[key] ?? "General" });
+    track("generate_lead", { lead_form: key || "unspecified", lead_service: forms[key] ?? "General" });
   }, []);
 
   return null;

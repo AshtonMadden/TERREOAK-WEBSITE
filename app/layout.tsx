@@ -14,6 +14,7 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Script from "next/script";
 import WebMcpTools from "./components/WebMcpTools";
+import AnalyticsEvents from "./components/AnalyticsEvents";
 
 const homeTitle = "Calgary Landscaping & Snow Removal Company | TERREOAK";
 const homeDescription =
@@ -162,6 +163,7 @@ gtag('config', 'AW-16575832442');`}
         <JsonLd data={jsonLd} />
         <ScrollReveal />
         <WebMcpTools />
+        <AnalyticsEvents />
         <Header />
         {children}
         <Footer />

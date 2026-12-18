@@ -24,7 +24,7 @@ export const metadata = pageMeta({
 
 const perks: { icon: IconName; title: string; text: string }[] = [
   { icon: "picket", title: "Your spot is held", text: "Join now and your place on next winter’s route is saved, before we take on anyone new." },
-  { icon: "card", title: `${OFFER} your season`, text: `Our thank-you for coming back. It comes off your ${NEXT_SEASON} season pass.` },
+  { icon: "card", title: `${OFFER} your season`, text: `Our thank-you for coming back. It comes off your ${NEXT_SEASON} season pass, in place of the pay-upfront discount.` },
   { icon: "calendar", title: "Nothing to pay today", text: "We’ll confirm your rate and the details with you before the first snowfall." },
 ];
 
@@ -67,7 +67,7 @@ export default function Page() {
           </a>
           .
         </p>
-        <p className="mt-4 text-[0.98rem] text-[#50565b]">This offer is for current TERREOAK residential snow removal clients.</p>
+        <p className="mt-4 text-[0.98rem] text-[#50565b]">This offer is for current TERREOAK residential snow removal clients. It can’t be combined with the discount for paying your season upfront.</p>
       </FormBand>
     </main>
   );

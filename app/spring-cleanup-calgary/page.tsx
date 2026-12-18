@@ -14,10 +14,10 @@ import { benefits, faqs, gallery, included, jobberForm, stats, steps, treatments
 
 const path = "/spring-cleanup-calgary";
 const description =
-  "Spring yard cleanup in Calgary: power raking, core aeration, debris removal and a first mow for your lawn. Free fertilizer application when you book.";
+  "Spring cleanup in Calgary: power raking, core aeration, debris removal and a first mow for your lawn. Free fertilizer application when you book.";
 
 export const metadata = pageMeta({
-  title: "Spring Yard Cleanup Calgary | Power Raking & Aeration",
+  title: "Spring Cleanup Calgary | Power Raking & Lawn Aeration",
   description,
   path,
   image: "/spring-cleanup-pics/Calgary-Core-Aeration.JPG",
@@ -49,7 +49,7 @@ export default function SpringCleanupPage() {
       <PageHero
         title={
           <>
-            Spring yard cleanup in Calgary. <span className="block">A fresh start for your lawn.</span>
+            Spring cleanup in Calgary. <span className="block">Power raking, aeration and a first mow.</span>
           </>
         }
         lead="Power raking, core aeration, debris removal and a first mow that clear out winter and set your lawn up for a healthy season."
@@ -118,7 +118,7 @@ export default function SpringCleanupPage() {
 
       {/* WHAT'S INCLUDED */}
       <Band id="whats-included">
-        <h2 className="to-display to-h2">What’s included in a spring yard cleanup</h2>
+        <h2 className="to-display to-h2">What’s included in a Calgary spring cleanup</h2>
         <p className="to-body mt-5">One visit that takes your lawn from winter-beaten to ready for the season.</p>
         <ol className="mt-8 grid gap-3 md:mt-12 md:grid-cols-2 md:gap-5 lg:grid-cols-5">
           {included.map((item, i) => (
@@ -134,10 +134,10 @@ export default function SpringCleanupPage() {
       </Band>
 
       {/* TREATMENTS */}
-      <Band>
-        <h2 className="to-display to-h2">Maintenance that matters</h2>
+      <Band id="power-raking">
+        <h2 className="to-display to-h2">Power raking and core aeration in Calgary</h2>
         <p className="to-body mt-5">
-          Proper spring maintenance is the foundation of a healthy lawn. Our core aeration and power raking services are designed to give your grass the best possible start after a long Calgary winter.
+          Proper spring maintenance is the foundation of a healthy lawn. Our power raking and core aeration services are designed to give your grass the best possible start after a long Calgary winter.
         </p>
         <div className="mt-12 grid gap-5 lg:grid-cols-2">
           {treatments.map((treatment) => (

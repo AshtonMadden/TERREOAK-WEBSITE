@@ -11,10 +11,10 @@ import { audiences, faqs, jobberForm, processSteps, reasons, services } from "./
 
 const path = "/commercial-grounds-maintenance";
 const description =
-  "Commercial grounds maintenance and snow removal in Calgary for condos, HOAs, business parks and builders. Time-stamped photo logs after every visit.";
+  "Commercial grounds maintenance and landscaping in Calgary for condos, HOAs, business parks and builders. Mowing, cleanups and site care, with photo logs after every visit.";
 
 export const metadata = pageMeta({
-  title: "Commercial Snow Removal & Landscaping Calgary | TERREOAK",
+  title: "Commercial Grounds Maintenance & Landscaping Calgary | TERREOAK",
   description,
   path,
   image: "/commercial-lawn-mowing.JPG",
@@ -27,7 +27,7 @@ const jsonLd = {
       "@type": "Service",
       "@id": `${site.url}${path}#service`,
       name: "Commercial Grounds Maintenance",
-      serviceType: "Commercial grounds maintenance and snow removal",
+      serviceType: "Commercial grounds maintenance and landscaping",
       description,
       url: `${site.url}${path}`,
       provider: { "@id": `${site.url}/#localbusiness` },
@@ -65,7 +65,11 @@ export default function CommercialGroundsMaintenancePage() {
             <h2 className="to-display to-h2">Commercial property maintenance Calgary</h2>
             <div className="mt-7 grid gap-5">
               <p className="to-body">
-                TERREOAK is Calgary’s commercial grounds maintenance and snow removal contractor for condo corporations, HOA communities, industrial business parks, and new construction sites. We manage exterior property standards year-round, from spring cleanups and weekly grounds care to 24/7 snow and ice management, so property managers and site supervisors can focus on what matters.
+                TERREOAK is Calgary’s commercial grounds maintenance and snow removal contractor for condo corporations, HOA communities, industrial business parks, and new construction sites. We manage exterior property standards year-round, from spring cleanups and weekly grounds care to{" "}
+                <Link href="/commercial-snow-removal" className="to-link">
+                  commercial snow removal
+                </Link>{" "}
+                in winter, so property managers and site supervisors can focus on what matters.
               </p>
               <p className="to-body">
                 Every service visit is logged with time-stamped photos and digital reports, giving you bulletproof documentation for board meetings, liability claims, and contractor audits.
@@ -167,10 +171,15 @@ export default function CommercialGroundsMaintenancePage() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-auto pt-8">
+              <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-8">
                 <Button href="#commercial-form" variant="quiet">
                   Request a quote
                 </Button>
+                {service.href && (
+                  <Link href={service.href} className="to-link text-[1.05rem]">
+                    {service.linkLabel}
+                  </Link>
+                )}
               </div>
             </article>
           ))}

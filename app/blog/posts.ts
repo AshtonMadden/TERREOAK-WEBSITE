@@ -56,9 +56,9 @@ export const basePost: Article = {
 };
 
 export const commercialSnowPost: Article = {
-  "metaTitle": "Commercial Snow Removal Calgary: Property Manager's Guide",
+  "metaTitle": "Snow Removal Contracts in Calgary: A Property Manager's Guide",
   "metaDescription": "Contract types, trigger depths, ice control and liability: what Calgary property managers should lock in with a snow contractor before the first storm.",
-  "title": "Commercial snow removal in Calgary: what property managers need locked in before the first big storm",
+  "title": "Snow removal contracts in Calgary: what property managers need locked in before the first big storm",
   "category": "Commercial snow removal",
   "hero": "/blog-pics/commercial-snow-removal-calgary-picket.jpg",
   "heroAlt": "TERREOAK snow picket marking the entrance to a commercial parking lot in Calgary",

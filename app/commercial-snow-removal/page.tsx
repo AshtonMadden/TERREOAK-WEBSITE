@@ -19,7 +19,7 @@ const description =
   "Commercial snow removal in Calgary for condos, HOAs and business parks: parking lot plowing, sidewalk clearing, ice control and time-stamped visit logs.";
 
 export const metadata = pageMeta({
-  title: "Commercial Snow Removal Calgary | TERREOAK",
+  title: "Commercial Snow Removal Calgary | Plowing & Ice Control | TERREOAK",
   description,
   path,
   image: "/blog-pics/commercial-snow-removal-calgary-picket.jpg",

@@ -8,16 +8,6 @@ export const stats = [
 
 export const treatments = [
   {
-    title: "Core aeration",
-    desc: "A process of removing small plugs of soil and thatch from the lawn to improve soil aeration and water intake.",
-    goodFor: [
-      "Relieving soil compaction in high-traffic areas",
-      "Enhancing water and oxygen absorption to roots",
-      "Improving nutrient uptake from fertilizers",
-      "Promoting deeper, healthier root systems",
-    ],
-  },
-  {
     title: "Power raking",
     desc: "A mechanical process that removes the excess layer of thatch (dead grass) from your lawn that builds up over winter.",
     goodFor: [
@@ -25,6 +15,16 @@ export const treatments = [
       "Increasing airflow and light to new growth",
       "Encouraging thicker, more lush grass growth",
       "Preparing your lawn for overseeding",
+    ],
+  },
+  {
+    title: "Core aeration",
+    desc: "A process of removing small plugs of soil and thatch from the lawn to improve soil aeration and water intake.",
+    goodFor: [
+      "Relieving soil compaction in high-traffic areas",
+      "Enhancing water and oxygen absorption to roots",
+      "Improving nutrient uptake from fertilizers",
+      "Promoting deeper, healthier root systems",
     ],
   },
 ];

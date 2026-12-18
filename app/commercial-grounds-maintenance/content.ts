@@ -38,9 +38,11 @@ export const processSteps = [
   { title: "Quality audit", desc: "Regular site inspections to ensure our standards and your expectations are consistently met." },
 ];
 
-export const services = [
+export const services: { title: string; bullets: string[]; href?: string; linkLabel?: string }[] = [
   {
     title: "Snow & ice management",
+    href: "/commercial-snow-removal",
+    linkLabel: "Commercial snow removal",
     bullets: ["24/7 property monitoring", "Parking lot plowing", "Sidewalk clearing & ice melt", "Sand & salt application", "Digital service logs & photo proof"],
   },
   {

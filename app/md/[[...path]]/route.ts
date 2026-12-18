@@ -17,9 +17,10 @@ turndown.remove((node) => dropped.has(node.nodeName.toUpperCase()));
 
 const decode = (text: string) => text.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
 
-async function fetchHtml(path: string, request: Request) {
-  // Ask the running app first; fall back to the public address.
-  const origins = [`http://127.0.0.1:${process.env.PORT ?? 3000}`, new URL(request.url).origin, site.url];
+async function fetchHtml(path: string) {
+  // Ask the running app first; fall back to the public address. Both are fixed: the address is
+  // never taken from the incoming request, so a forged Host header can't point this at another server.
+  const origins = [`http://127.0.0.1:${process.env.PORT ?? 3000}`, site.url];
   for (const origin of origins) {
     try {
       const response = await fetch(`${origin}${path}`, { headers: { Accept: "text/html" }, redirect: "follow", cache: "no-store", signal: AbortSignal.timeout(8000) });
@@ -32,10 +33,10 @@ async function fetchHtml(path: string, request: Request) {
   return { status: 502, html: "" };
 }
 
-export async function GET(request: Request, { params }: { params: Promise<{ path?: string[] }> }) {
+export async function GET(_request: Request, { params }: { params: Promise<{ path?: string[] }> }) {
   const segments = (await params).path ?? [];
   const path = `/${segments.join("/")}`.replace(/\.md$/, "").replace(/^\/index$/, "/");
-  if (!/^\/[a-z0-9\-/]*$/i.test(path)) return new Response("Not found", { status: 404 });
+  if (path.length > 200 || !/^\/[a-z0-9\-/]*$/i.test(path)) return new Response("Not found", { status: 404 });
 
   const headers = {
     "Content-Type": "text/markdown; charset=utf-8",
@@ -50,7 +51,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ path
   const hit = cache.get(path);
   if (hit && Date.now() - hit.at < TTL) return new Response(hit.body, { headers });
 
-  const { status, html } = await fetchHtml(path, request);
+  const { status, html } = await fetchHtml(path);
   if (status !== 200) return new Response(status === 404 ? "Not found" : "Markdown is temporarily unavailable for this page.", { status });
 
   const title = decode(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? site.name);

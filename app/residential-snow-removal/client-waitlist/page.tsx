@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Icon, { type IconName } from "../../components/Icon";
 import { Container } from "../../components/ds";
 import { FormBand } from "../../components/sections";
@@ -32,14 +33,28 @@ export default function Page() {
   return (
     <main className="to-pavement to-flow overflow-x-clip pt-36 md:pt-44">
       <Container>
-        <p className="to-sub">For TERREOAK snow removal clients</p>
-        <h1 className="to-display to-h1 mt-4 max-w-[18ch]">Your spot for next winter, with {OFFER}.</h1>
-        <p className="to-body mt-6 max-w-[60ch]">
-          Thanks for trusting us with your driveway this season. As a current client, you can save your spot on the route for {NEXT_SEASON} and get {OFFER} your season pass. Join the waitlist below to claim it.
-        </p>
-        <a href="#waitlist-form" className="to-btn to-btn-primary mt-8">
-          Join the waitlist
-        </a>
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
+          <div>
+            <p className="to-sub">For TERREOAK snow removal clients</p>
+            <h1 className="to-display to-h1 mt-4 max-w-[18ch]">Your spot for next winter, with {OFFER}.</h1>
+            <p className="to-body mt-6 max-w-[60ch]">
+              Thanks for trusting us with your driveway this season. As a current client, you can save your spot on the route for {NEXT_SEASON} and get {OFFER} your season pass. Join the waitlist below to claim it.
+            </p>
+            <a href="#waitlist-form" className="to-btn to-btn-primary mt-8">
+              Join the waitlist
+            </a>
+          </div>
+          <div className="relative mx-auto aspect-[4/3] w-full max-w-md overflow-hidden rounded-[36px] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.8)] lg:aspect-[4/5]">
+            <Image
+              src="/Snow Page web pics/TERREOAK-Snow-Picket.JPG"
+              alt="A green TERREOAK snow picket beside a freshly cleared Calgary driveway"
+              fill
+              priority
+              sizes="(min-width: 1024px) 440px, 90vw"
+              className="object-cover"
+            />
+          </div>
+        </div>
 
         <ul className="mt-10 grid gap-3 md:mt-14 md:grid-cols-3 md:gap-5">
           {perks.map((perk) => (

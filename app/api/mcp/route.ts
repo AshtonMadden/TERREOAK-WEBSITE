@@ -53,14 +53,21 @@ function handle(message: Rpc) {
   }
 }
 
+// Requests here are tiny. Anything larger is refused so the endpoint can't be used to tie up the server.
+const MAX_BODY_BYTES = 16 * 1024;
+const MAX_BATCH = 20;
+
 export async function POST(request: Request) {
   let body: unknown;
   try {
-    body = await request.json();
+    const text = await request.text();
+    if (text.length > MAX_BODY_BYTES) return Response.json(failure(null, -32600, "Request too large"), { status: 413, headers: cors });
+    body = JSON.parse(text);
   } catch {
     return Response.json(failure(null, -32700, "Parse error"), { status: 400, headers: cors });
   }
-  const messages = Array.isArray(body) ? (body as Rpc[]) : [body as Rpc];
+  if (Array.isArray(body) && body.length > MAX_BATCH) return Response.json(failure(null, -32600, "Too many requests in one batch"), { status: 413, headers: cors });
+  const messages = (Array.isArray(body) ? body : [body]).filter((message): message is Rpc => typeof message === "object" && message !== null);
   const replies = messages.map(handle).filter((reply) => reply !== null);
   if (replies.length === 0) return new Response(null, { status: 202, headers: cors });
   return Response.json(Array.isArray(body) ? replies : replies[0], { headers: cors });

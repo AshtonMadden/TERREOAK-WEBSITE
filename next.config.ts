@@ -24,6 +24,10 @@ const nextConfig: NextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          // Browsers that have visited once always use HTTPS afterwards.
+          { key: "Strict-Transport-Security", value: "max-age=31536000" },
+          // The site never needs the camera, microphone, location or payment APIs.
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
           // Point AI agents at the machine-readable resources (RFC 8288).
           { key: "Link", value: agentLinks },
           // Pages can also be served as Markdown, so caches must keep the two versions apart.

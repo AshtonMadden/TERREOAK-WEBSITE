@@ -216,7 +216,21 @@ export default function HardscapingPage() {
         <p className="to-body">
           That is the difference between a patio that looks the same in year five as it did when we finished it, and one that you are calling someone to fix after two winters.
         </p>
-        <p className="to-body">We serve Calgary and surrounding communities including Okotoks, Airdrie, Cochrane, and Chestermere.</p>
+        <p className="to-body">
+          We serve Calgary and surrounding communities including{" "}
+          <Link href="/landscaping/okotoks" className="to-link">
+            Okotoks
+          </Link>
+          ,{" "}
+          <Link href="/landscaping/cochrane" className="to-link">
+            Cochrane
+          </Link>
+          ,{" "}
+          <Link href="/landscaping/high-river" className="to-link">
+            High River
+          </Link>
+          , Airdrie and Chestermere.
+        </p>
       </SplitBand>
 
       <WarrantyBand />

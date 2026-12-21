@@ -113,7 +113,21 @@ export default function SoftscapesPage() {
         <p className="to-body">
           We only use plant material and grass varieties that are rated for Zone 3 and proven to survive Alberta winters. Every project starts with looking at your soil, your drainage, and your sun exposure so that what we plant has the best shot at thriving long term.
         </p>
-        <p className="to-body">We serve Calgary and the surrounding areas including Okotoks, Airdrie, Cochrane, and Chestermere.</p>
+        <p className="to-body">
+          We serve Calgary and the surrounding areas including{" "}
+          <Link href="/landscaping/okotoks" className="to-link">
+            Okotoks
+          </Link>
+          ,{" "}
+          <Link href="/landscaping/cochrane" className="to-link">
+            Cochrane
+          </Link>
+          ,{" "}
+          <Link href="/landscaping/high-river" className="to-link">
+            High River
+          </Link>
+          , Airdrie and Chestermere.
+        </p>
       </SplitBand>
 
       {/* MULCH */}

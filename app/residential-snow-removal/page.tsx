@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Icon, { type IconName } from "../components/Icon";
 import Image from "next/image";
 import BeforeAfterSlider from "../components/BeforeAfterSlider";
@@ -10,7 +9,6 @@ import { SnowBank, Snowman } from "../components/SnowDecor";
 import HolidayGameSlot from "./HolidayGameSlot";
 import SnowCalculator from "./SnowCalculator";
 import StormBanner from "./StormBanner";
-import { communityPath } from "../snow-removal/communities";
 import { breadcrumbLd, faqLd, pageMeta } from "../lib/seo";
 import { site } from "../lib/site";
 import { addOns, jobberForm, offers, passes, referral, reviews, season, stats, steps, zones } from "./content";
@@ -465,21 +463,7 @@ export default function ResidentialSnowRemovalPage() {
                 <div key={zone.name} className="to-card p-5 md:p-6">
                   <dt className="text-[1.2rem] font-semibold text-fg">{zone.name}</dt>
                   <dd className="mt-2 text-[1.1rem] leading-relaxed text-muted">
-                    {zone.areas.map((area, i) => {
-                      const href = communityPath(area);
-                      return (
-                        <span key={area}>
-                          {i > 0 && ", "}
-                          {href ? (
-                            <Link href={href} className="to-focus underline decoration-white/25 underline-offset-4 transition-colors hover:text-white">
-                              {area}
-                            </Link>
-                          ) : (
-                            area
-                          )}
-                        </span>
-                      );
-                    })}
+                    {zone.areas.join(", ")}
                   </dd>
                 </div>
               ))}

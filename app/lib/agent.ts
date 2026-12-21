@@ -1,7 +1,6 @@
 // Plain-data answers about the business, shared by the MCP server (/api/mcp) and the in-browser
 // WebMCP tools, so an AI agent gets the same facts whichever way it asks.
 import { zones } from "../residential-snow-removal/content";
-import { communityPath } from "../snow-removal/communities";
 import { site } from "./site";
 
 export const services = [
@@ -47,8 +46,7 @@ export function checkSnowRoute(community: string) {
   const allAreas = zones.flatMap((z) => z.areas);
   if (zone) {
     const area = zone.areas.find((name) => name.toLowerCase() === wanted) ?? community;
-    const page = communityPath(area);
-    return { community: area, onRoute: true, zone: zone.name, ...(page ? { page: abs(page) } : {}), next: `Join the waitlist at ${abs("/residential-snow-removal#seasonal-form")}` };
+    return { community: area, onRoute: true, zone: zone.name, page: abs("/residential-snow-removal"), next: `Join the waitlist at ${abs("/residential-snow-removal#seasonal-form")}` };
   }
   return {
     community,

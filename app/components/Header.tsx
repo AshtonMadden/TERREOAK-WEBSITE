@@ -78,11 +78,7 @@ export default function Header() {
     "/softscapes": { label: "Request a proposal", href: "#softscape-form" },
     "/landscape-installs": { label: "Request a proposal", href: "#landscape-form" },
   };
-  const cta = pageCtas[pathname] ?? (pathname.startsWith("/snow-removal/")
-      ? { label: "Join the waitlist", href: "#seasonal-form" }
-      : pathname.startsWith("/landscaping/")
-        ? { label: "Get a free quote", href: "#landscaping-form" }
-        : { label: "Request an estimate", href: "/#home-form" });
+  const cta = pageCtas[pathname] ?? (pathname.startsWith("/landscaping/") ? { label: "Get a free quote", href: "#landscaping-form" } : { label: "Request an estimate", href: "/#home-form" });
 
   const isActive = (href?: string, items?: { href: string; children?: { href: string }[] }[]) =>
     href ? pathname === href : !!items?.some((i) => pathname === i.href || i.children?.some((c) => pathname === c.href));

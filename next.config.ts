@@ -68,11 +68,10 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // The community pages live under /snow-removal/<community>; the section itself is the main snow page.
-      // The snowbird and vacation pass is described on the main snow page. Listed before the
-      // community pages so this address redirects instead of returning a 404.
-      { source: "/snow-removal/snowbird-vacation-pass", destination: "/residential-snow-removal", permanent: true },
+      // Everything under /snow-removal (the old community pages and the snowbird pass page)
+      // now lives on the main snow page.
       { source: "/snow-removal", destination: "/residential-snow-removal", permanent: true },
+      { source: "/snow-removal/:page*", destination: "/residential-snow-removal", permanent: true },
       // The old pricing page now goes to the snow removal page.
       { source: "/snow-removal-cost-calgary", destination: "/residential-snow-removal", permanent: true },
       // Services we no longer offer.

@@ -1,12 +1,10 @@
 import type { MetadataRoute } from "next";
 import { site } from "./lib/site";
-import { communities } from "./snow-removal/communities";
 
 // Generated at build time, so new pages only need to be added to this list.
 const routes: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/residential-snow-removal", priority: 0.9, changeFrequency: "weekly" },
-  ...communities.map((community) => ({ path: `/snow-removal/${community.slug}`, priority: 0.7, changeFrequency: "monthly" as const })),
   { path: "/landscape-installs", priority: 0.9, changeFrequency: "monthly" },
   { path: "/landscape-installs/landscape-lighting", priority: 0.8, changeFrequency: "monthly" },
   { path: "/landscape-installs/irrigation-installation", priority: 0.8, changeFrequency: "monthly" },
